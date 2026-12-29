@@ -78,3 +78,37 @@ clean:
 	rm -rf build
 
 .PHONY: all run trace traces web debug test memcheck clean
+
+# clang-tidy ist bei Homebrew LLVM üblicherweise nicht im Suchpfad.
+TIDY ?= $(or $(shell command -v clang-tidy),$(firstword $(wildcard /opt/homebrew/opt/llvm/bin/clang-tidy /usr/local/opt/llvm/bin/clang-tidy)),clang-tidy)
+ifeq ($(shell uname -s),Darwin)
+SDK := -isysroot "$(shell xcrun --show-sdk-path)"
+endif
+NAMES := --quiet --config-file=tests/konventionen/namen.yaml
+DOC_OUT := $(BUILD)/doku
+
+konventionen: konventionen-c konventionen-cpp konventionen-python
+
+konventionen-c: doku
+	@$(TIDY) $(NAMES) $(LIB_C) $(SRCS_C) $(TEST_SRC) -- -std=c17 -Ilib $(SDK)
+
+konventionen-cpp:
+	@$(TIDY) $(NAMES) $(SRCS_CPP) -- -std=c++17 -Ilib $(SDK)
+
+konventionen-python:
+	@ruff check --no-cache tools tests/cli
+
+doku:
+	@mkdir -p "$(DOC_OUT)"
+	@DOC_OUT="$(DOC_OUT)" doxygen tests/konventionen/Doxyfile
+	@python3 tools/check-docs.py "$(DOC_OUT)"
+
+.PHONY: konventionen konventionen-c konventionen-cpp konventionen-python doku
+
+check: all test konventionen
+	@sh tools/check-hygiene.sh
+	@sh tools/check-golden.sh
+	@sh tools/gen-traces.sh
+	@python3 tools/check-traces.py
+
+.PHONY: check

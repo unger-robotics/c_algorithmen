@@ -1,13 +1,7 @@
 #!/usr/bin/env python3
-# ju -- 2026 -- check-traces.py
-# Prueft die eingecheckten Traces ueber die reine JSON-Wohlgeformtheit hinaus:
-#   1. Schema     - Pflichtfelder, Typen, erlaubte view, Event-Struktur
-#   2. Manifest   - jede manifest-Zeile zeigt auf eine vorhandene Trace-Datei
-#                   und jede Trace-Datei ist im Manifest verzeichnet
-#   3. gen-traces - jeder tracende Algorithmus unter src/ hat einen Trace
-# Aufruf:  python3 tools/check-traces.py      (Exit 0 = ok, 1 = Fehler)
+"""Prüfe Trace-Schema, Manifest und Vollständigkeit der Demo-Traces."""
+
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -22,10 +16,12 @@ errors = []
 
 
 def err(msg):
+    """Sammle einen Fehler für die Gesamtausgabe."""
     errors.append(msg)
 
 
 def check_trace(path):
+    """Prüfe Felder und Ereignisse einer einzelnen JSON-Datei."""
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, UnicodeDecodeError) as e:
@@ -53,9 +49,11 @@ def check_trace(path):
 
 
 def main():
+    """Vergleiche Traces, Manifest und Quellprogramme."""
     if not TRACES.is_dir():
         err("web/traces/ fehlt — erst 'make traces' ausfuehren")
-        print("\n".join(errors)); return 1
+        print("\n".join(errors))
+        return 1
 
     trace_files = sorted(p for p in TRACES.glob("*.json")
                          if p.name != "manifest.json")

@@ -5,6 +5,8 @@
 // Das volle Trace-Schema prueft tools/check-traces.py an den echten Demo-Traces;
 // hier geht es nur um init/No-Op/finish und die grobe Struktur (Substrings).
 // Parallele Testläufe erhalten eigene Dateien.
+// Vorgegebener POSIX-Schalter für mkstemp.
+// NOLINTNEXTLINE(bugprone-reserved-identifier,readability-identifier-naming)
 #define _POSIX_C_SOURCE 200809L
 #include <stdlib.h>
 #include <unistd.h>

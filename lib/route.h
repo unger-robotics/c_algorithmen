@@ -1,5 +1,6 @@
+/* ju -- 2026 -- route.h */
 /** @file route.h
- *  @brief ju -- 2026 -- Kürzeste Wege für kleine Lehrgraphen.
+ *  @brief Kürzeste Wege für kleine Lehrgraphen.
  */
 #ifndef ROUTE_H
 #define ROUTE_H

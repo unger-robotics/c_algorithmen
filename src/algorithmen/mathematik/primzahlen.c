@@ -12,8 +12,8 @@ static int ist_prim(int z) {
 }
 
 int main(int argc, char **argv) {
-  int N = 20;
-  int a[64], n = N - 1;
+  int obergrenze = 20;
+  int a[64], n = obergrenze - 1;
   for (int i = 0; i < n; i++) a[i] = i + 2;
 
   if (trace_init(argc, argv) < 0) return 1;
@@ -28,7 +28,7 @@ int main(int argc, char **argv) {
   }
   trace_done();
 
-  printf("Primzahlen bis %d:", N);
+  printf("Primzahlen bis %d:", obergrenze);
   for (int i = 0; i < n; i++) if (a[i] != 0) printf(" %d", a[i]);
   printf("\n");
   return trace_finish();

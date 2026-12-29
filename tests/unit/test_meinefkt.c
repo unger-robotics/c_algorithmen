@@ -20,13 +20,16 @@ int main(void) {
   assert(quersumme(123, 10) == 6);   // 1+2+3
   assert(quersumme(5, 2) == 2);      // 101b -> 1+0+1
 
+  assert(quersumme(5, 0) == -1);
+  assert(quersumme(5, 1) == -1);
+
   // quadriere / drittePotenz: Vorzeichen korrekt mitnehmen.
   assert(quadriere(0) == 0);
   assert(quadriere(-5) == 25);
   assert(drittePotenz(3) == 27);
   assert(drittePotenz(-2) == -8);
 
-  // potenziere: x hoch y, Vertrag x,y >= 0. Bewusst kein Overflow-Fall (UB).
+  // potenziere: x hoch y, Vertrag x,y >= 0. Hier passen alle Ergebnisse in unsigned long.
   assert(potenziere(2, 0) == 1UL);
   assert(potenziere(0, 0) == 1UL);   // dokumentierte Konvention 0^0 = 1
   assert(potenziere(2, 10) == 1024UL);

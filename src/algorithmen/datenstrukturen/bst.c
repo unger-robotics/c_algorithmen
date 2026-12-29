@@ -10,13 +10,13 @@
 typedef struct Node { int val, id; struct Node *l, *r; } Node;
 static int idc = 0;
 
-static Node *einfuegen(Node *root, int v, int parentId, const char *seite) {
+static Node *einfuegen(Node *root, int v, int parent_id, const char *seite) {
   if (!root) {
     // Leerer Teilbaum erreicht -> genau hier gehört der neue Wert hin.
     Node *n = malloc(sizeof *n);
     if (!n) { perror("malloc"); exit(1); }   // bei Speichermangel sauber abbrechen
     n->val = v; n->id = idc++; n->l = n->r = NULL;
-    trace_node(n->id, v, parentId, seite);
+    trace_node(n->id, v, parent_id, seite);
     return n;
   }
   trace_compare_node(root->id, v);            /* Vergleichspfad zeigen */
