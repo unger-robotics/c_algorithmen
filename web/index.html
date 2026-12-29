@@ -21,8 +21,27 @@
 
   <main>
     <div class="stage">
+      <nav id="cases" aria-label="Prüffälle" hidden></nav>
+      <section id="can01" aria-label="CAN-01 · Simulation" hidden>
+        <div class="decision">
+          <div>
+            <span class="eyebrow">CAN-01 · Simulation · <span id="sample-id"></span></span>
+            <h2 id="sample-reason"></h2>
+          </div>
+          <div class="setpoint"><span>Sollwert</span><strong id="command"></strong></div>
+        </div>
+        <dl class="signals">
+          <div><dt>Empfang</dt><dd id="received"></dd></div>
+          <div><dt>Messwert gültig</dt><dd id="valid"></dd></div>
+          <div><dt>Abstand</dt><dd id="distance"></dd></div>
+          <div><dt>Datenalter</dt><dd id="age"></dd></div>
+          <div><dt>Fahrwunsch</dt><dd id="request"></dd></div>
+        </dl>
+        <p id="raw-hint" hidden>Ohne Empfang bleiben die angezeigten Restwerte unberücksichtigt.</p>
+        <p class="rule">Die Übung verlangt eine gültige Nachricht, mehr als <b>200 mm</b> Abstand und weniger als <b>50 ms</b> Datenalter.</p>
+      </section>
       <canvas id="canvas" width="960" height="480"></canvas>
-      <div id="status" class="status">Wähle oben einen Algorithmus.</div>
+      <div id="status" class="status" role="status">Wähle oben einen Algorithmus.</div>
     </div>
 
     <div class="controls">
@@ -32,7 +51,7 @@
       <button id="fwd"    title="Ein Schritt vor">▶❘</button>
       <div class="spacer"></div>
       <span class="counter"><span id="step">0</span>/<span id="total">0</span></span>
-      <input type="range" id="timeline" min="0" max="0" value="0">
+      <input type="range" aria-label="Schritt" id="timeline" min="0" max="0" value="0">
       <label class="speed">Tempo
         <input type="range" id="speed" min="1" max="60" value="20" title="Schritte pro Sekunde">
       </label>
@@ -42,10 +61,11 @@
   </main>
 
   <footer>
-    <span>Quelle der Wahrheit: die C-Programme unter <code>src/algorithmen/</code> erzeugen den Trace per <code>--trace</code>.</span>
+    <span>Die C-Programme in <code>src/</code> erzeugen die Abläufe mit <code>--trace</code>. Die Anwendungen verwenden simulierte Daten.</span>
   </footer>
 
   <!-- Renderer registrieren sich in window.RENDERERS[view]; danach der Player. -->
+  <script src="js/renderCan01.js"></script>
   <script src="js/renderArray.js"></script>
   <script src="js/renderTree.js"></script>
   <script src="js/renderGraph.js"></script>

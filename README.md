@@ -27,7 +27,7 @@ einfacher Python-Webserver, die auf macOS bereits vorhanden sind.
 ```sh
 make                 # alle Programme nach build/ bauen
 make traces          # alle Demo-Traces nach web/traces/ erzeugen
-make web             # Player unter http://localhost:8000/web/ servieren
+make web             # Player unter http://127.0.0.1:8000/ servieren
 ```
 
 Einzelnes Programm bauen und im Terminal ausführen:
@@ -53,7 +53,7 @@ make debug NAME=algorithmen/sortieren/quicksort ARGS='--trace /tmp/t.json'
 
 ## Web-Player
 
-`make web` starten, dann <http://localhost:8000/web/> öffnen (der Webserver ist
+`make web` starten, dann <http://127.0.0.1:8000/> öffnen (der Webserver ist
 nötig — direktes Öffnen per `file://` blockiert das Laden der Traces). Oben den
 Algorithmus wählen.
 

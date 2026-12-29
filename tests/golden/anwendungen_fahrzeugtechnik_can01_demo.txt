@@ -1,0 +1,12 @@
+CAN-01 · Simulation | Empfang | Gültig | Abstand | Alter | Wunsch → Soll
+T01 | nein | nein | 0 mm | 0 ms | 50 % → 0 % | Keine Nachricht empfangen
+T02 | ja | ja | 201 mm | 49 ms | 50 % → 50 % | Fahrwunsch übernommen
+T03 | ja | ja | 200 mm | 10 ms | 50 % → 0 % | Abstand bis einschließlich 200 mm
+T04 | ja | ja | 199 mm | 10 ms | 50 % → 0 % | Abstand bis einschließlich 200 mm
+T05 | ja | nein | 500 mm | 10 ms | 50 % → 0 % | Messwert ungültig
+T06 | ja | ja | 500 mm | 50 ms | 50 % → 0 % | Datenalter ab 50 ms
+T07 | ja | ja | 500 mm | 60 ms | 50 % → 0 % | Datenalter ab 50 ms
+Z01 | ja | ja | 201 mm | 10 ms | 50 % → 50 % | Fahrwunsch übernommen
+Z02 | ja | ja | 500 mm | 49 ms | 50 % → 50 % | Fahrwunsch übernommen
+Z03 | nein | ja | 500 mm | 10 ms | 50 % → 0 % | Keine Nachricht empfangen
+T08 | ja | ja | 201 mm | 49 ms | 37 % → 37 % | Fahrwunsch übernommen

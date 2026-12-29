@@ -1,0 +1,20 @@
+{
+"algo":"can01_demo",
+"titel":"CAN-01 · Motorfreigabe",
+"view":"can01",
+"init":{},
+"events":[
+{"t":"sample","id":"T01","has_sample":0,"is_sample_valid":0,"distance_mm":0,"sample_age_ms":0,"requested_percent":50,"command_percent":0,"reason":"Keine Nachricht empfangen"},
+{"t":"sample","id":"T02","has_sample":1,"is_sample_valid":1,"distance_mm":201,"sample_age_ms":49,"requested_percent":50,"command_percent":50,"reason":"Fahrwunsch übernommen"},
+{"t":"sample","id":"T03","has_sample":1,"is_sample_valid":1,"distance_mm":200,"sample_age_ms":10,"requested_percent":50,"command_percent":0,"reason":"Abstand bis einschließlich 200 mm"},
+{"t":"sample","id":"T04","has_sample":1,"is_sample_valid":1,"distance_mm":199,"sample_age_ms":10,"requested_percent":50,"command_percent":0,"reason":"Abstand bis einschließlich 200 mm"},
+{"t":"sample","id":"T05","has_sample":1,"is_sample_valid":0,"distance_mm":500,"sample_age_ms":10,"requested_percent":50,"command_percent":0,"reason":"Messwert ungültig"},
+{"t":"sample","id":"T06","has_sample":1,"is_sample_valid":1,"distance_mm":500,"sample_age_ms":50,"requested_percent":50,"command_percent":0,"reason":"Datenalter ab 50 ms"},
+{"t":"sample","id":"T07","has_sample":1,"is_sample_valid":1,"distance_mm":500,"sample_age_ms":60,"requested_percent":50,"command_percent":0,"reason":"Datenalter ab 50 ms"},
+{"t":"sample","id":"Z01","has_sample":1,"is_sample_valid":1,"distance_mm":201,"sample_age_ms":10,"requested_percent":50,"command_percent":50,"reason":"Fahrwunsch übernommen"},
+{"t":"sample","id":"Z02","has_sample":1,"is_sample_valid":1,"distance_mm":500,"sample_age_ms":49,"requested_percent":50,"command_percent":50,"reason":"Fahrwunsch übernommen"},
+{"t":"sample","id":"Z03","has_sample":0,"is_sample_valid":1,"distance_mm":500,"sample_age_ms":10,"requested_percent":50,"command_percent":0,"reason":"Keine Nachricht empfangen"},
+{"t":"sample","id":"T08","has_sample":1,"is_sample_valid":1,"distance_mm":201,"sample_age_ms":49,"requested_percent":37,"command_percent":37,"reason":"Fahrwunsch übernommen"},
+{"t":"done"}
+]
+}

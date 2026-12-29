@@ -31,6 +31,7 @@ typedef enum {
 typedef struct {
   RouteStatus status; ///< Nur ROUTE_FOUND erlaubt die Auswertung der Kosten.
   int cost; ///< Summe abstrakter Kantengewichte, sonst ROUTE_INFINITY.
+  int visited_count; ///< Bis zum Ergebnis abgeschlossene Knoten.
   int count; ///< Anzahl der belegten Plätze in nodes.
   int nodes[ROUTE_MAX_NODES]; ///< Reihenfolge vom Start bis zum Ziel.
 } RouteResult;
@@ -59,5 +60,18 @@ RouteGraph route_empty_graph(int count);
  */
 RouteResult route_dijkstra(const RouteGraph *graph, int start, int goal,
                            const RouteObserver *observer);
+
+/**
+ * @brief Vergleiche Dijkstra mit A* und einer konsistenten Restkostenschätzung.
+ * @param graph Kostenmatrix wie bei route_dijkstra().
+ * @param start Gültiger Startindex.
+ * @param goal Gültiger Zielindex.
+ * @param estimate Mindestens count Werte von 0 bis ROUTE_INFINITY, am Ziel 0.
+ *        Für jede Kante muss h(u) ≤ Gewicht(u,v) + h(v) gelten.
+ * @param observer Optionale Anzeige der bisherigen Wegkosten, sonst NULL.
+ * @return Weg und Kosten wie bei Dijkstra. Ungültige Schätzung ergibt ROUTE_INVALID.
+ */
+RouteResult route_astar(const RouteGraph *graph, int start, int goal,
+                        const int *estimate, const RouteObserver *observer);
 
 #endif

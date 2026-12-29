@@ -81,6 +81,7 @@ PY
 
 | Aufruf im Projektstamm | Was tatsächlich läuft |
 |---|---|
+| `make lernen` | CAN-01 und AMR testen und die beiden Fachanwendungen im Terminal ausführen. |
 | `make all` | Alle Programme unter `src/` bauen. Jede Quelle besitzt einen eigenen Einstiegspunkt. |
 | `make test` | Alle [C-Unit-Tests](../../tests/unit/) sowie die [Kommandozeilentests](../../tests/cli/check_cli.py) ausführen. |
 | `make memcheck` | Getrennter Build in `build/san/`. AddressSanitizer und UndefinedBehaviorSanitizer, unter Linux zusätzlich LeakSanitizer. |

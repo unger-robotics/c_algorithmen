@@ -10,7 +10,7 @@ TRACES = ROOT / "web" / "traces"
 SRC = ROOT / "src"
 
 # erlaubte views = die im Frontend registrierten Renderer
-VIEWS = {"array", "tree", "graph", "bits", "logik", "lotto", "schaltung"}
+VIEWS = {"can01", "array", "tree", "graph", "bits", "logik", "lotto", "schaltung"}
 
 errors = []
 
@@ -20,12 +20,45 @@ def err(msg):
     errors.append(msg)
 
 
+def check_examples(name, events):
+    """Prüfe die Ergebnisse der beiden Anwendungen im tatsächlich gezeigten Trace."""
+    if name == "can01_demo":
+        expected = {"T01": 0, "T02": 50, "T03": 0, "T04": 0, "T05": 0,
+                    "T06": 0, "T07": 0, "Z01": 50, "Z02": 50, "Z03": 0, "T08": 37}
+        rows = [e for e in events if e["t"] == "sample"]
+        if [e.get("id") for e in rows] != list(expected):
+            err("CAN-01: Fallfolge weicht vom Lernplan ab")
+            return
+        for row in rows:
+            valid = row.get("has_sample") == 1 and row.get("is_sample_valid") == 1
+            if not all(type(row.get(k)) is int and row[k] >= 0 for k in (
+                    "distance_mm", "sample_age_ms", "requested_percent", "command_percent")):
+                err(f"CAN-01: unvollständige Messung {row}")
+                continue
+            allowed = valid and row["distance_mm"] > 200 and row["sample_age_ms"] < 50
+            command = row["requested_percent"] if allowed else 0
+            if not row.get("reason") or row["command_percent"] != command or command != expected[row["id"]]:
+                err(f"CAN-01: falsche Entscheidung {row}")
+    elif name == "amr_route_demo":
+        paths = []
+        for event in events:
+            if event["t"] == "graphCase":
+                paths.append([])
+            elif event["t"] == "path" and paths:
+                paths[-1].append(event.get("ids"))
+        if paths != [[[0, 2, 3, 5]], [[0, 2, 5]], []]:
+            err(f"AMR: unerwartete Pfade {paths}")
+
+
 def check_trace(path):
     """Prüfe Felder und Ereignisse einer einzelnen JSON-Datei."""
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, UnicodeDecodeError) as e:
         err(f"{path.name}: kein gueltiges JSON ({e})")
+        return
+    if not isinstance(data, dict) or data.get("algo") != path.stem:
+        err(f"{path.name}: Dateiname und Algorithmus passen nicht zusammen")
         return
     for field, typ in (("algo", str), ("titel", str), ("view", str),
                        ("init", dict), ("events", list)):
@@ -44,7 +77,9 @@ def check_trace(path):
         for i, ev in enumerate(events):
             if not isinstance(ev, dict) or not isinstance(ev.get("t"), str):
                 err(f"{path.name}: event[{i}] hat kein String-Feld 't'")
-        if events and (not isinstance(events[-1], dict) or events[-1].get("t") != "done"):
+                return
+        check_examples(path.stem, events)
+        if [i for i, ev in enumerate(events) if ev["t"] == "done"] != [len(events) - 1]:
             err(f"{path.name}: kein abschliessendes 'done'-Event")
 
 
@@ -72,6 +107,9 @@ def main():
             m = json.loads(manifest.read_text(encoding="utf-8"))
             for a in m.get("algorithmen", []):
                 datei = a.get("datei")
+                if not isinstance(datei, str) or datei in referenced:
+                    err(f"manifest: ungültiger oder doppelter Dateiname {datei}")
+                    continue
                 referenced.add(datei)
                 if not (TRACES / datei).exists():
                     err(f"manifest: verweist auf fehlende Datei '{datei}'")
@@ -86,10 +124,16 @@ def main():
 
     # 3. gen-traces-Vollstaendigkeit: jede tracende Quelle hat einen Trace
     have = {p.stem for p in trace_files}
+    stems = set()
     for src in sorted(SRC.rglob("*.c")):
         text = src.read_text(encoding="utf-8", errors="replace")
-        if "trace_begin(" in text and src.stem not in have:
-            err(f"{src.relative_to(ROOT)}: tract (trace_begin), aber kein "
+        if "trace_begin(" not in text:
+            continue
+        if src.stem in stems:
+            err(f"Doppelter Trace-Name im Quellcode: {src.stem}")
+        stems.add(src.stem)
+        if src.stem not in have:
+            err(f"{src.relative_to(ROOT)}: kein "
                 f"{src.stem}.json — run-Zeile in tools/gen-traces.sh fehlt?")
 
     if errors:

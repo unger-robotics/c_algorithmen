@@ -9,7 +9,7 @@ test("Player spielt jeden Algorithmus fehlerfrei bis zum Ende ab", async ({ page
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   page.on("pageerror", (e) => errors.push(String(e)));
 
-  await page.goto("/web/");
+  await page.goto("/");
 
   const select = page.locator("#algo");
   // Manifest geladen -> Dropdown gefüllt
@@ -23,15 +23,19 @@ test("Player spielt jeden Algorithmus fehlerfrei bis zum Ende ab", async ({ page
     // Auswahl setzen und sicher den Trace-Fetch abwarten
     const [resp] = await Promise.all([
       page.waitForResponse((r) => r.url().includes("traces/" + v) && r.request().method() === "GET"),
-      (async () => { await select.selectOption(v); await page.dispatchEvent("#algo", "change"); })(),
+      select.selectOption(v),
     ]);
     expect(resp.ok(), `Trace ${v} lädt nicht (HTTP ${resp.status()})`).toBeTruthy();
+
+    const trace = await resp.json();
+    await expect(page.locator("#meta")).toContainText(trace.titel);
 
     // Renderer muss existieren (Status meldet sonst "Kein Renderer für view=…")
     await expect(page.locator("#status")).not.toContainText("Kein Renderer");
 
     // bis ans Ende springen: Timeline auf Maximum -> Renderer wendet alle Events an
-    const total = Number(await page.locator("#total").textContent());
+    const total = trace.events.length;
+    await expect(page.locator("#total")).toHaveText(String(total));
     expect(total, `Trace ${v} hat keine Events`).toBeGreaterThan(0);
     await page.locator("#timeline").evaluate((el, t) => {
       el.value = String(t);
@@ -41,4 +45,30 @@ test("Player spielt jeden Algorithmus fehlerfrei bis zum Ende ab", async ({ page
   }
 
   expect(errors, "JS-Fehler im Player:\n" + errors.join("\n")).toEqual([]);
+});
+
+test("CAN-01 zeigt beide Grenzen, Restdaten und den variablen Wunsch", async ({ page }) => {
+  await page.goto("/?demo=can01_demo");
+  for (const [id, expected] of [["T02", 50], ["T03", 0], ["Z01", 50], ["Z02", 50], ["T06", 0], ["Z03", 0], ["T08", 37]]) {
+    await page.getByRole("button", { name: id, exact: true }).click();
+    await expect(page.locator("#sample-id")).toHaveText(id);
+    await expect(page.locator("#command")).toHaveText(expected + " %");
+    if (id === "Z03") await expect(page.locator("#raw-hint")).toBeVisible();
+  }
+  await page.locator("#fwd").click();
+  await expect(page.locator("#status")).toContainText("37 %");
+  await page.locator("#reset").click();
+  await expect(page.locator("#command")).toHaveText("–");
+});
+
+test("AMR schaltet zwischen Normalweg, Umweg und unerreichbarem Ziel um", async ({ page }) => {
+  await page.goto("/?demo=amr_route_demo");
+  await expect(page.locator("#status")).toContainText("Weg A-C-D-F · Kosten 7");
+  await page.getByRole("button", { name: "D–F gesperrt" }).click();
+  await expect(page.locator("#status")).toContainText("Weg A-C-F · Kosten 10");
+  await page.getByRole("button", { name: "Ziel F abgetrennt" }).click();
+  await page.locator("#fwd").click();
+  await expect(page.locator("#status")).toContainText("Ziel unerreichbar");
+  await page.getByRole("button", { name: "Alle Gänge frei" }).click();
+  await expect(page.locator("#status")).toContainText("Kosten 7");
 });

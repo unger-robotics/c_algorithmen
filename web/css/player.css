@@ -79,3 +79,46 @@ canvas { width: 100%; height: auto; display: block; border-radius: 8px; backgrou
 
 footer { color: var(--muted); border-top: 1px solid var(--line); padding: 16px 24px; font-size: 13px; }
 code { background: var(--panel-2); padding: 1px 6px; border-radius: 5px; color: var(--ink); }
+
+[hidden] { display: none !important; }
+#cases { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+#cases button {
+  background: var(--panel-2); color: var(--ink); font: inherit;
+  font-variant-numeric: tabular-nums; cursor: pointer; border: 1px solid var(--line);
+  padding: 6px 13px; border-radius: 7px;
+}
+#cases button:hover { border-color: var(--accent); }
+#cases button[aria-pressed=true] {
+  background: var(--accent); color: #06101f; border-color: var(--accent);
+}
+#can01 {
+  background: #121826; border-radius: 10px; padding: clamp(16px, 3vw, 36px);
+  font-variant-numeric: tabular-nums;
+}
+.decision { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.eyebrow { color: var(--accent); font-weight: 600; letter-spacing: .06em; }
+#sample-reason { font-size: clamp(21px, 3vw, 30px); line-height: 1.2; margin: 8px 0; }
+.setpoint { display: grid; justify-items: end; color: #bac8db; }
+#command { font-size: clamp(34px, 5vw, 52px); line-height: 1.12; color: var(--ink); }
+#can01[data-state=active] #command { color: var(--c-sorted); }
+#can01[data-state=zero] #command { color: var(--c-compare); }
+.signals { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); margin: 26px 0; }
+.signals div { background: var(--panel-2); border-radius: 8px; padding: 14px; }
+.signals dt { color: #bac8db; font-size: 14px; }
+.signals dd { font-size: 21px; font-weight: 600; margin: 6px 0 0; }
+.rule { color: #bac8db; border-top: 1px solid var(--line); padding-top: 16px; margin: 0; }
+.rule b { color: var(--ink); }
+#raw-hint { color: var(--c-compare); }
+@media (max-width: 600px) {
+  header { padding: 14px; }
+  .picker { width: 100%; }
+  select { min-width: 0; max-width: 100%; }
+  main { margin: 14px auto; padding: 0 10px; }
+  .stage { padding: 10px; }
+  .signals { grid-template-columns: 1fr 1fr; margin: 14px 0; }
+  .signals div { padding: 10px; }
+  #cases button { padding: 7px 10px; }
+  .setpoint { justify-items: start; }
+  .spacer { display: none; }
+  .controls { gap: 7px; }
+}

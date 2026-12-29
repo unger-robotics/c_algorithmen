@@ -28,16 +28,17 @@
       line:    "#3a4866"
     };
 
-    var nodes, edges, dist, visited, pathSet, pathSeq, active;
+    var nodes, edges, dist, visited, pathSet, pathSeq, active, scenario;
 
     function reset() {
       nodes = {}; edges = []; dist = {};
-      visited = {}; pathSet = {}; pathSeq = []; active = {};
+      visited = {}; pathSet = {}; pathSeq = []; active = {}; scenario = "";
     }
 
     function apply(ev) {
       active = {};
       switch (ev.t) {
+        case "graphCase": reset(); scenario = ev.label; break;
         case "addNode": nodes[ev.id] = { id: ev.id, label: ev.label, x: ev.x, y: ev.y }; break;
         case "addEdge": edges.push({ from: ev.from, to: ev.to, w: ev.w, dir: ev.dir }); break;
         case "visit":   visited[ev.id] = true; active.visit = ev.id; break;
@@ -55,7 +56,7 @@
 
     function colorOf(id) {
       if (pathSet[id])         return pal.path;
-      if (active.visit === id) return pal.visit;
+      if (active.visit === Number(id)) return pal.visit;
       if (visited[id])         return pal.visited;
       return pal.node;
     }
@@ -72,6 +73,14 @@
     function draw() {
       ctx.clearRect(0, 0, W, H);
       ctx.lineWidth = 2;
+
+      if (scenario) {
+        ctx.fillStyle = pal.ink;
+        ctx.font = "600 20px system-ui, sans-serif";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.fillText(scenario, 24, 18);
+      }
 
       // Kanten
       edges.forEach(function (e) {

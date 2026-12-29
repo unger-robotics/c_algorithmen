@@ -13,6 +13,7 @@
 #define TRACE_H
 
 #include <limits.h>
+#include <stdint.h>
 
 /// Kennzeichnet ein fehlendes Koordinatenpaar.
 #define TRACE_NONE INT_MIN
@@ -220,6 +221,27 @@ void trace_set_dist(int id, int dist);
  * @param n Anzahl der Knoten, mindestens einer.
  */
 void trace_path(const int *ids, int n);
+
+/**
+ * @brief Beginne eine neue Variante im selben Graph-Trace.
+ * @param label Beschreibung des Wegnetzes für die Auswahl im Player.
+ */
+void trace_graph_case(const char *label);
+
+/**
+ * @brief Zeichne Eingaben und Ergebnis eines simulierten CAN-01-Aufrufs auf.
+ * @param id Testkennung.
+ * @param has_sample Empfang seit Start, 0 oder 1.
+ * @param is_sample_valid Gültigkeit des Messwerts, 0 oder 1.
+ * @param distance_mm Dekodierter Abstand in mm.
+ * @param sample_age_ms Alter seit Empfang in ms.
+ * @param requested_percent Fahrwunsch in Prozent.
+ * @param command_percent Ergebnis in Prozent.
+ * @param reason Begründung aus der C-Demo.
+ */
+void trace_can01(const char *id, int has_sample, int is_sample_valid,
+                 uint32_t distance_mm, uint32_t sample_age_ms,
+                 uint32_t requested_percent, uint32_t command_percent, const char *reason);
 
 /* Schaltung, Bitoperationen und Wahrheitstabelle */
 

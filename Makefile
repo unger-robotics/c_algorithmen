@@ -7,7 +7,7 @@ CXXFLAGS := $(WARN) -std=c++17 -O0 -g -Ilib
 LDLIBS   := -lm
 BUILD    := build
 OBJ      := $(BUILD)/obj
-LIB_C    := lib/trace.c lib/meineFkt.c lib/route.c
+LIB_C    := lib/trace.c lib/meineFkt.c lib/route.c lib/can01.c
 SRCS_C   := $(sort $(shell find src -name '*.c'))
 SRCS_CPP := $(sort $(shell find src -name '*.cpp'))
 BIN_C    := $(patsubst src/%.c,$(BUILD)/%,$(SRCS_C))
@@ -63,8 +63,8 @@ traces: all
 	@BUILD="$(BUILD)" sh tools/gen-traces.sh
 
 web:
-	@echo "Web-Player:  http://localhost:8000/web/"
-	@python3 -m http.server 8000
+	@echo "Web-Player unter http://127.0.0.1:8000/"
+	@python3 -m http.server 8000 --bind 127.0.0.1 --directory web
 
 test: $(TEST_BIN) $(BUILD)/grundlagen/eingabe-user-pruefen \
       $(BUILD)/grundlagen/eingabe-user-pruefen-v02 $(BUILD)/algorithmen/graphen/dijkstra
@@ -112,3 +112,14 @@ check: all test konventionen
 	@python3 tools/check-traces.py
 
 .PHONY: check
+
+CAN_DEMO := $(BUILD)/anwendungen/fahrzeugtechnik/can01_demo
+AMR_DEMO := $(BUILD)/anwendungen/robotik/amr_route_demo
+
+lernen: $(BUILD)/tests/test_can01 $(BUILD)/tests/test_route $(CAN_DEMO) $(AMR_DEMO)
+	@$(BUILD)/tests/test_can01
+	@$(BUILD)/tests/test_route
+	@$(CAN_DEMO)
+	@$(AMR_DEMO)
+
+.PHONY: lernen

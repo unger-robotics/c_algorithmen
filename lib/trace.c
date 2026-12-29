@@ -2,6 +2,7 @@
 
 #include "trace.h"
 #include <stdio.h>
+#include <inttypes.h>
 #include <string.h>
 
 /* Interner Zustand: Zielstrom + Komma-Buchhaltung fuer das events-Array. */
@@ -148,6 +149,29 @@ void trace_frontier(const int *ids, int n) { if (!tf) return; ev_begin("frontier
 void trace_relax(int from, int to, int dist) { if (!tf) return; ev_begin("relax"); ev_int("from", from); ev_int("to", to); ev_int("dist", dist); ev_end(); }
 void trace_set_dist(int id, int dist)      { if (!tf) return; ev_begin("setDist");  ev_int("id", id); ev_int("dist", dist); ev_end(); }
 void trace_path(const int *ids, int n)     { if (!tf) return; ev_begin("path");     ev_ints("ids", ids, n); ev_end(); }
+
+void trace_graph_case(const char *label) {
+  if (!tf) return;
+  ev_begin("graphCase");
+  ev_str("label", label);
+  ev_end();
+}
+
+void trace_can01(const char *id, int has_sample, int is_sample_valid,
+                 uint32_t distance_mm, uint32_t sample_age_ms,
+                 uint32_t requested_percent, uint32_t command_percent, const char *reason) {
+  if (!tf) return;
+  ev_begin("sample");
+  ev_str("id", id);
+  ev_int("has_sample", has_sample);
+  ev_int("is_sample_valid", is_sample_valid);
+  fprintf(tf, ",\"distance_mm\":%" PRIu32 ",\"sample_age_ms\":%" PRIu32,
+          distance_mm, sample_age_ms);
+  fprintf(tf, ",\"requested_percent\":%" PRIu32 ",\"command_percent\":%" PRIu32,
+          requested_percent, command_percent);
+  ev_str("reason", reason);
+  ev_end();
+}
 
 /* --- schaltung ----------------------------------------------------------- */
 void trace_circuit(int zaehler, const int *schalter, int n, int lampe) {

@@ -1,0 +1,3 @@
+Alle Gänge frei | Weg A-C-D-F · Kosten 7 · Besuchte Knoten bei Dijkstra 6, bei A* 4
+D–F gesperrt | Weg A-C-F · Kosten 10 · Besuchte Knoten bei Dijkstra 6, bei A* 5
+Ziel F abgetrennt | Ziel unerreichbar · Besuchte Knoten bei Dijkstra 5, bei A* 5

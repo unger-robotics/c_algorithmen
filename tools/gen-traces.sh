@@ -21,6 +21,10 @@ run() {
   echo "  trace: $name.json"
 }
 
+# ---- Anwendungen -----------------------------------------------------------
+run anwendungen/fahrzeugtechnik/can01_demo Fahrzeugtechnik "CAN-01 · Motorfreigabe"
+run anwendungen/robotik/amr_route_demo Robotik "AMR · Wege von A nach F"
+
 # ---- Algorithmen (Reihenfolge = Anzeige im Player) -----------------------
 run algorithmen/sortieren/bubblesort      Sortieren  "Bubblesort"
 run algorithmen/sortieren/insertionsort   Sortieren  "Insertionsort"

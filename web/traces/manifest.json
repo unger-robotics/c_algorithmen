@@ -1,5 +1,7 @@
 {
   "algorithmen": [
+    {"kategorie":"Fahrzeugtechnik","titel":"CAN-01 · Motorfreigabe","datei":"can01_demo.json"},
+    {"kategorie":"Robotik","titel":"AMR · Wege von A nach F","datei":"amr_route_demo.json"},
     {"kategorie":"Sortieren","titel":"Bubblesort","datei":"bubblesort.json"},
     {"kategorie":"Sortieren","titel":"Insertionsort","datei":"insertionsort.json"},
     {"kategorie":"Sortieren","titel":"Selectionsort","datei":"selectionsort.json"},

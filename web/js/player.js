@@ -21,25 +21,52 @@
   var btnReset= document.getElementById("reset");
 
   var trace = null, renderer = null;
+  var cases = document.getElementById("cases");
+  var loadId = 0;
+  var caseSteps = [];
+
+  // Jeder Knopf springt zum Ergebnis der Variante, die Timeline bleibt frei.
+  function buildCases(events) {
+    cases.replaceChildren();
+    caseSteps = [];
+    events.forEach(function (ev, i) {
+      if (ev.t !== "sample" && ev.t !== "graphCase") return;
+      var last = i + 1;
+      if (ev.t === "graphCase") {
+        while (last < events.length && events[last].t !== "graphCase" && events[last].t !== "done") last++;
+      }
+      var button = document.createElement("button");
+      button.type = "button";
+      button.textContent = ev.t === "sample" ? ev.id : ev.label;
+      button.addEventListener("click", function () { pause(); seek(last); });
+      caseSteps.push({ button: button, start: i + 1, end: last });
+      cases.appendChild(button);
+    });
+    cases.hidden = caseSteps.length === 0;
+  }
   var cursor = 0;          // 0 = Startzustand, k = nach events[0..k-1]
   var playing = false, timer = null;
 
   /* ---- Wiedergabe-Kern --------------------------------------------------- */
 
   function setTrace(t) {
+    if (!Array.isArray(t.events) || !t.events.length) throw new Error("Keine Ereignisse");
+    pause();
     trace = t;
     var factory = (window.RENDERERS || {})[t.view];
     if (!factory) {
       status("Kein Renderer für view=\"" + t.view + "\" vorhanden.");
       renderer = null; return;
     }
+    canvas.hidden = t.view === "can01";
+    document.getElementById("can01").hidden = !canvas.hidden;
+    buildCases(t.events);
     renderer = factory(canvas, t);
     cursor = 0;
     elTotal.textContent = t.events.length;
     elTL.max = t.events.length;
     elMeta.textContent = t.titel + "  ·  " + t.events.length + " Schritte  ·  view: " + t.view;
-    seek(0);
-    pause();
+    seek(caseSteps.length ? caseSteps[0].end : 0);
   }
 
   // Vollständiger Replay von init bis k (idempotent) — für Slider/Reset.
@@ -67,6 +94,14 @@
   function sync(ev) {
     elStep.textContent = cursor;
     elTL.value = cursor;
+    caseSteps.forEach(function (item, index) {
+      var next = caseSteps[index + 1];
+      item.button.setAttribute("aria-pressed", String(cursor >= item.start && (!next || cursor < next.start)));
+    });
+    // Die letzte Messung bzw. Wegbeschreibung auch nach „done“ lesbar lassen.
+    if (ev && ev.t === "done" && cursor > 1 && (caseSteps.length || trace.events[cursor - 2].t === "note")) {
+      ev = trace.events[cursor - 2];
+    }
     status(describe(ev));
   }
 
@@ -93,6 +128,8 @@
   function describe(ev) {
     if (!ev) return "Startzustand.";
     switch (ev.t) {
+      case "sample": return ev.id + " · " + ev.requested_percent + " % → " + ev.command_percent + " % · " + ev.reason;
+      case "graphCase": return ev.label;
       case "note":        return ev.text;
       case "done":        return "Fertig.";
       case "compare":     return "Vergleiche Position " + ev.i + " und " + ev.j + ".";
@@ -149,7 +186,12 @@
           });
           elSelect.appendChild(og);
         });
-        if (elSelect.options.length) { elSelect.selectedIndex = 0; loadTrace(elSelect.value); }
+        if (elSelect.options.length) {
+          var requested = new URLSearchParams(location.search).get("demo");
+          elSelect.value = requested + ".json";
+          if (!elSelect.value) elSelect.selectedIndex = 0;
+          loadTrace(elSelect.value);
+        }
       })
       .catch(function () {
         status("Kein Manifest gefunden. Lade einen Trace über „Trace laden…“ " +
@@ -158,10 +200,12 @@
   }
 
   function loadTrace(datei) {
+    var id = ++loadId;
+    pause();
     fetch("traces/" + datei)
       .then(function (r) { return r.json(); })
-      .then(setTrace)
-      .catch(function () { status("Konnte traces/" + datei + " nicht laden."); });
+      .then(function (t) { if (id === loadId) setTrace(t); })
+      .catch(function () { if (id === loadId) status("Konnte traces/" + datei + " nicht laden."); });
   }
 
   /* ---- Bedienelemente ----------------------------------------------------- */
@@ -174,8 +218,10 @@
   elSelect.addEventListener("change", function () { loadTrace(elSelect.value); });
   elFile.addEventListener("change", function (e) {
     var f = e.target.files[0]; if (!f) return;
+    var id = ++loadId;
     var rd = new FileReader();
     rd.onload = function () {
+      if (id !== loadId) return;
       try { setTrace(JSON.parse(rd.result)); }
       catch (err) { status("Ungültiges JSON: " + err.message); }
     };
@@ -183,6 +229,7 @@
   });
 
   document.addEventListener("keydown", function (e) {
+    if (e.target.closest("button, input, select")) return;
     if (e.key === " ")      { e.preventDefault(); playing ? pause() : play(); }
     else if (e.key === "ArrowRight") { pause(); stepForward(); }
     else if (e.key === "ArrowLeft")  { pause(); seek(cursor - 1); }

@@ -108,6 +108,8 @@ Bei 100 Hz beträgt die nominelle Zyklusdauer 10 ms. Die Zeitgrenze von 50 ms en
 
 **Entscheidende Grenze des Beispiels.** Ein Sollwert von 0 % beweist keinen mechanischen Stillstand. Bremsverhalten, Restbewegung, zulässige Gesamtreaktionszeit und Wiederanlauf benötigen eigene Anforderungen und Prüfungen. Die Testtabelle enthält erwartete Ergebnisse, keine Messwerte.
 
+Die [C-Entscheidung](../../lib/can01.c) und die [15 Prüfungen](../../tests/unit/test_can01.c) laufen mit `make lernen`. Der [Demolauf](../../src/anwendungen/fahrzeugtechnik/can01_demo.c) zeigt elf der Fälle im Terminal und im Web-Player.
+
 ## 4. AMR-Routen auf dem Wegnetz
 
 Der [Beispielgraph](../../src/algorithmen/graphen/beispielgraph.h) enthält sechs Knoten. Die Gewichte sind abstrakte Kosten. Die Koordinaten dienen der Anzeige. Die [Routenberechnung](../../lib/route.h) unterscheidet fehlende Verbindungen von Kanten mit Kosten null. Die [Tests](../../tests/unit/test_route.c) vergleichen Knotenfolge, Kosten und Status.
@@ -120,7 +122,7 @@ Der [Beispielgraph](../../src/algorithmen/graphen/beispielgraph.h) enthält sech
 | Start und Ziel A | Genau ein Knoten mit Kosten 0 |
 | Kante C–F kostet null | A → C → F mit Kosten 4 |
 
-BFS bestimmt die kleinste Kantenzahl. Dijkstra berücksichtigt unterschiedliche Kosten. Ein Vergleich mit A* benötigt eine begründete Schätzung der Restkosten. Der gezeichnete Abstand im Player ist dafür ohne Bezug zu den Gewichten ungeeignet.
+BFS bestimmt die kleinste Kantenzahl. Dijkstra berücksichtigt unterschiedliche Kosten. Die [AMR-Demo](../../src/anwendungen/robotik/amr_route_demo.c) vergleicht Dijkstra mit A*. Für A* nutzt sie geprüfte Untergrenzen für die Restkosten nach F. Der gezeichnete Abstand im Player ist dafür ohne Bezug zu den Gewichten ungeeignet.
 
 ## 5. Was gehört ins Laborheft?
 
