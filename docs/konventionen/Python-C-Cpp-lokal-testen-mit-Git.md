@@ -87,6 +87,7 @@ PY
 | `make memcheck` | Getrennter Build in `build/san/`. AddressSanitizer und UndefinedBehaviorSanitizer, unter Linux zusätzlich LeakSanitizer. |
 | `make konventionen` | Namen in C und C++, Python-Stil, relative Markdown-Dateipfade und Doxygen-Ausgabe prüfen. |
 | `make doku` | Doxygen erzeugt `build/doku/html/index.html`. Der XML-Abgleich sucht fehlende öffentliche Funktionen. |
+| `make handbuecher` | [Anwenderdokumentation](../Anwenderdoku.md) und [Entwicklerdokumentation](../Entwicklerdoku.md) mit der [PDF-Vorlage](../../README.md#handbücher-als-pdf-erstellen) bauen und die internen Sprungziele prüfen. |
 | `make check` | Bauen, testen, Konventionen und Hygiene prüfen, Terminalausgaben vergleichen und Demo-Traces erzeugen und prüfen. |
 | `make debug NAME=algorithmen/graphen/dijkstra` | Ein Programm mit lldb und dsymutil auf dem Mac untersuchen. |
 

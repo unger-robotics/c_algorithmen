@@ -105,6 +105,13 @@ doku:
 
 .PHONY: konventionen konventionen-c konventionen-cpp konventionen-python doku
 
+# Die druckbaren Handbücher sind unabhängig vom C-Build und von Doxygen.
+SCHREIBEN_MD_PDF ?= $(firstword $(wildcard ../schreiben_md_pdf ../schreiben_md_pdf_github ../../latex/schreiben_md_pdf_github))
+handbuecher:
+	@sh tools/handbuecher.sh "$(SCHREIBEN_MD_PDF)"
+
+.PHONY: handbuecher
+
 check: all test konventionen
 	@sh tools/check-hygiene.sh
 	@sh tools/check-golden.sh

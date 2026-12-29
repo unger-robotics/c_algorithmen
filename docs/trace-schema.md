@@ -1,22 +1,24 @@
 # Trace-Schema
 
-Ein **Trace** ist eine JSON-Datei, die der Web-Player (`web/`) abspielt. Jeder
-C-Algorithmus erzeugt sie mit `--trace <datei>` über die Bibliothek
-[`lib/trace.h`](../lib/trace.h). Ohne das Flag laufen die `trace_*`-Aufrufe als
-No-Op und das Programm verhält sich wie ein normales Terminal-Programm.
+Ein **Trace** enthält den Anfangszustand und die Schritte eines Programms als JSON. Die 38 visualisierten Programme erzeugen ihn mit `--trace <datei>` über [`lib/trace.h`](../lib/trace.h). Ohne diese Option bleibt die Aufzeichnung inaktiv.
+
+Die [Anwenderdokumentation](Anwenderdoku.md) erklärt die Wiedergabe. Die [Entwicklerdokumentation](Entwicklerdoku.md#einen-eigenen-trace-erzeugen) zeigt ein komplettes C-Programm mit Trace.
 
 ## Aufbau
 
+Speichere das folgende Minimalbeispiel als `tausch.json` und öffne es über **Trace laden…**. Nach Schritt 2 stehen die Werte in der Reihenfolge 2, 5.
+
 ```json
 {
-  "algo":  "bubblesort",
-  "titel": "Bubblesort",
+  "algo":  "tausch",
+  "titel": "Zwei Werte ordnen",
   "view":  "array",
-  "init":  { "array": [5, 2, 8, 1, 9, 3] },
+  "init":  { "array": [5, 2] },
   "events": [
     { "t": "compare", "i": 0, "j": 1 },
     { "t": "swap",    "i": 0, "j": 1 },
-    { "t": "markSorted", "i": 5 },
+    { "t": "markSorted", "i": 0 },
+    { "t": "markSorted", "i": 1 },
     { "t": "done" }
   ]
 }
@@ -30,10 +32,11 @@ No-Op und das Programm verhält sich wie ein normales Terminal-Programm.
 | `init`   | Startzustand (bei `array`: `{ "array": [...] }`; optional `labels` oder `layout`, sonst `{}`) |
 | `events` | abspielbare Schrittfolge |
 
-Der Player baut aus `init` den Anfangszustand und wendet die `events` der Reihe
-nach an. Ein Slider/Step setzt den Cursor; gezeichnet wird durch erneutes
-Abspielen von `init` bis zum Cursor (idempotenter Replay). **Unbekannte
-Event-Typen werden ignoriert** (vorwärtskompatibel).
+Der [Player](../web/js/player.js) wendet beim Vorwärtsschritt genau ein Ereignis an. Beim Rückwärtsschritt und beim Verschieben der Zeitleiste baut er den Zustand von `init` bis zur gewünschten Position neu auf. Schritt 0 ist der Anfangszustand. Indizes beginnen bei 0.
+
+Die Schaltfläche für `sample` springt zur jeweiligen Messung. Bei `graphCase` springt sie zum letzten Schritt der Variante vor der nächsten Variante oder vor `done`. Beim Laden zeigt der Player bereits das erste dieser Ergebnisse.
+
+Das [Manifest](../web/traces/manifest.json) enthält pro Eintrag `kategorie`, `titel` und `datei`. Der Direktlink zum [AMR-Beispiel](https://unger-robotics.github.io/c_algorithmen/?demo=amr_route_demo) verwendet `?demo=amr_route_demo`. Der Player sucht `amr_route_demo.json` in der Auswahlliste. Fehlt die Kennung, wählt er den ersten Eintrag.
 
 ## Event-Typen
 
@@ -80,7 +83,7 @@ Bei der [AMR-Demo](../src/anwendungen/robotik/amr_route_demo.c) trennt `graphCas
 
 ### Ansicht `can01`
 
-Ein [CAN-01-Aufruf](../src/anwendungen/fahrzeugtechnik/can01_demo.c) erzeugt mit `trace_can01` genau ein Ereignis `sample`. Die Ansicht gibt das C-Ergebnis wieder. Alle Zahlen bezeichnen simulierte Eingaben oder Ausgaben.
+Die [CAN-01-Demo](../src/anwendungen/fahrzeugtechnik/can01_demo.c) übergibt elf Prüffälle nacheinander an `trace_can01`. Je Fall entsteht ein `sample`, anschließend genau ein `done` für die gesamte Datei. Die Ansicht gibt das C-Ergebnis wieder. Alle Zahlen bezeichnen simulierte Eingaben oder Ausgaben.
 
 | Feld | Bedeutung |
 |---|---|
@@ -99,11 +102,15 @@ Ein [CAN-01-Aufruf](../src/anwendungen/fahrzeugtechnik/can01_demo.c) erzeugt mit
 | `schaltung` | `circuit` enthält die Nummer `z`, die Schalterstellungen `s[]` und den Zustand `lampe`. |
 | `lotto` | `init.array` enthält 1 bis 49. Ein Ereignis `markSorted` mit Index `i` markiert die Zahl `i + 1`. Ziehen mit Zurücklegen erlaubt Wiederholungen. |
 
-Jeder Trace endet mit genau einem `done`. [check-traces.py](../tools/check-traces.py) prüft zusätzlich die Fallfolge und Ergebnisse beider Fachanwendungen. Beim Laden über eine Datei bleiben die Daten im Browser.
+Jeder Trace endet mit genau einem `done`. [check-traces.py](../tools/check-traces.py) kontrolliert die Pflichtfelder, das Manifest, die Fallfolge und Sollwerte von CAN-01 sowie die drei Pfadergebnisse der AMR-Demo. Die Wegkosten prüfen die [Routentests](../tests/unit/test_route.c). Beim Laden über eine Datei bleiben die Daten im Browser.
 
-## Trace erzeugen
+## Trace erzeugen und prüfen
+
+Für einen einzelnen Versuch genügt eine Datei unter `build/`. `python3 -m json.tool` prüft die JSON-Syntax.
 
 ```sh
-make trace NAME=algorithmen/sortieren/bubblesort OUT=web/traces/bubblesort.json
-python3 -m json.tool web/traces/bubblesort.json   # validieren
+make trace NAME=algorithmen/sortieren/bubblesort OUT=build/bubblesort.json
+python3 -m json.tool build/bubblesort.json
 ```
+
+Für die gesamte Sammlung erzeugt `make traces` die Dateien unter `web/traces/` neu. Prüfe sie anschließend mit `python3 tools/check-traces.py`. Bei einem Öffnungs- oder Schreibfehler muss das Programm mit Fehlerstatus enden. Eine teilweise geschriebene Datei vor einer Übernahme neu erzeugen.

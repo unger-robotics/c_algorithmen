@@ -1,8 +1,8 @@
 # Lernpfad für Fahrzeugtechnik und Robotik
 
-Starte direkt im [Web-Player](https://unger-robotics.github.io/c_algorithmen/). Sage für jede Übung zuerst das Ergebnis voraus.
+Starte direkt im [Web-Player](https://unger-robotics.github.io/c_algorithmen/). Sage für jede Übung zuerst das Ergebnis voraus. Die [Anwenderdokumentation](Anwenderdoku.md) zeigt die Bedienelemente und erklärt, wie du deinen Lernstand sicherst.
 Wenn du mit einer lokalen Kopie arbeitest, halte deine Vermutung auf der ersten Karte im [Kanban-Board](../kanban_board.html) fest.
-Prüfe sie mit `make lernen` im Projektordner. Mit `make web` kannst du eigene Änderungen im [lokalen Player](http://127.0.0.1:8000/) ansehen.
+Prüfe sie mit `make lernen` im Projektordner. Nach Änderungen am C-Code erzeugt `make traces` die Abläufe neu. Starte `make web` und öffne den [lokalen Player](http://127.0.0.1:8000/).
 Öffne anschließend die übrigen drei Karten für Schnittstelle, Berechnung und Tests.
 
 ## 1 CAN-01
@@ -72,6 +72,8 @@ Zum Nachvollziehen reichen zunächst drei Sonderfälle aus dem [Rückgabevertrag
 **Lernziel erreicht**, wenn du beide Wegkosten nachrechnen, die erste Auswahl von B oder C erklären und das abgetrennte Ziel von einem Weg mit Kosten 0 unterscheiden kannst.
 
 ## Ideen für eigene Anschlussübungen
+
+Für den ersten eigenen Versuch zeigt die [Entwicklerdokumentation](Entwicklerdoku.md#einen-eigenen-trace-erzeugen), wie du aus fünf Abstandswerten das Minimum bestimmst und den Verlauf im Player prüfst. Vergleiche anschließend den kleinsten Wert mit dem Median.
 
 | Aufgabe | Ausgangspunkt | Selbstkontrolle |
 | --- | --- | --- |

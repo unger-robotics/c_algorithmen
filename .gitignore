@@ -1,5 +1,7 @@
 # Build-Artefakte
 build/
+/output/pdf/Anwenderdoku.pdf
+/output/pdf/Entwicklerdoku.pdf
 *.o
 *.out
 

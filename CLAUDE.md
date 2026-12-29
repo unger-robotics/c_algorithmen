@@ -1,6 +1,6 @@
 # Entwicklerhinweise für C-Algorithmen
 
-Die [README](README.md) beschreibt den Einstieg. Der [Lernpfad](docs/lernpfad.md) enthält die fachlichen Sollwerte für CAN-01 und AMR. Die Aufgaben laufen mit simulierten Daten und ohne Hardware. Halte die Beispiele klein und im Terminal nachvollziehbar.
+Die [README](README.md) beschreibt den Einstieg. Die [Anwenderdokumentation](docs/Anwenderdoku.md) erklärt Player und Board. Die [Entwicklerdokumentation](docs/Entwicklerdoku.md) enthält den Aufbau, die Werkzeugversionen und einen ausführbaren Beispiel-Trace. Der [Lernpfad](docs/lernpfad.md) enthält die fachlichen Sollwerte für CAN-01 und AMR. Die Aufgaben laufen mit simulierten Daten und ohne Hardware.
 
 ## Programmaufbau
 
@@ -43,6 +43,12 @@ git diff --exit-code -- web/traces ':(exclude)web/traces/mitZuruecklegen.json'
 - `make memcheck` baut separat unter `build/san/`. AddressSanitizer und UndefinedBehaviorSanitizer laufen auch auf macOS. LeakSanitizer ist unter Linux aktiviert.
 - Für die Browserprüfung einmalig `npm ci` und `npx playwright install chromium` ausführen. `npm run lint` und `npm run test:e2e` prüfen Player und Tests. Playwright startet einen eigenen lokalen Server für den Player und öffnet das Board in isolierten Browserprofilen.
 - Die [Workflows](.github/workflows/) prüfen Build, Analyse, Dateihygiene und Browser. Die zusätzliche lokale Namensprüfung verwendet [namen.yaml](tests/konventionen/namen.yaml). Sie ist unabhängig von der allgemeinen `.clang-tidy`-Konfiguration.
+
+## Dokumentationspflege
+
+- Aktualisiere bei geänderten Bedienelementen die Anwenderdokumentation und die zugehörigen Bildschirmaufnahmen. Gleiche bei geänderten Beispielen die Entwicklerdokumentation, den Lernpfad, das [Trace-Schema](docs/trace-schema.md) und die Tests ab.
+- `make doku` prüft Markdown-Dateipfade und C-Schnittstellen. `make handbuecher` setzt die beiden Anleitungen über [tools/handbuecher.sh](tools/handbuecher.sh) mit der festgelegten Git-Version von `unger-robotics/schreiben_md_pdf`. Die [README](README.md#handbücher-als-pdf-erstellen) beschreibt die Einrichtung.
+- Bearbeite die Markdown-Quellen unter `docs/`. Die Kommentare `<!-- Seitenwechsel -->` legen nur im PDF einen Seitenwechsel fest. Prüfe nach dem Satz auch die Seitenumbrüche und ausgehenden URLs. Die erzeugten Dateien unter `output/pdf/` bleiben lokal.
 
 ## GitHub Pages
 

@@ -2,13 +2,21 @@
 
 **[Web-Player öffnen](https://unger-robotics.github.io/c_algorithmen/)** · [CAN-01](https://unger-robotics.github.io/c_algorithmen/?demo=can01_demo) · [AMR-Routen](https://unger-robotics.github.io/c_algorithmen/?demo=amr_route_demo)
 
-Alle 38 Beispiele laufen direkt im Browser. Für die Online-Version brauchst du weder eine Installation noch ein GitHub-Konto.
-
-Warum liefert ein gültiger Abstand von **500 mm** bei einem Datenalter von **50 ms** einen Sollwert von **0 %**?
+Warum liefert eine gültige Abstandsmessung von **500 mm** nach **50 ms** einen Sollwert von **0 %**?
 Wie findet ein autonomer mobiler Roboter (AMR) einen Umweg, wenn ein Gang gesperrt ist?
 
-Hier kannst du beide Entscheidungen im Terminal nachrechnen, im Browser Schritt für Schritt verfolgen und mit C-Tests überprüfen.
-Die Beispiele verwenden simulierte Daten. Die Grenzwerte und Wegkosten sind für die Übungen gewählt.
+Alle **38 Demos** laufen ohne Installation und Anmeldung im Browser. Die C-Programme erzeugen die Abläufe mit simulierten Daten. Die Grenzwerte und Wegkosten sind für die Übungen gewählt.
+
+## Das passende Handbuch
+
+| Ich möchte … | Einstieg |
+| --- | --- |
+| den Player bedienen, eigene Dateien laden oder meinen Fortschritt sichern | [Anwenderdokumentation](docs/Anwenderdoku.md) |
+| die Grenzfälle und Wegkosten selbst nachrechnen | [Lernpfad mit Kontrollwerten](docs/lernpfad.md) |
+| die Programme bauen, eine Übung entwickeln oder GitHub Pages prüfen | [Entwicklerdokumentation mit ausführbarem C-Beispiel](docs/Entwicklerdoku.md) |
+| eine JSON-Datei für den Player erzeugen | [Trace-Schema und Ereignisse](docs/trace-schema.md) |
+
+## Zwei Versuche zum Einstieg
 
 | Einstieg | Im Programm prüfen | Code und Tests |
 | --- | --- | --- |
@@ -22,8 +30,8 @@ Die Beispiele verwenden simulierte Daten. Die Grenzwerte und Wegkosten sind für
 
 ![Der Player zeigt Fall T06. Die gültige Messung ist 50 ms alt. Aus dem Fahrwunsch von 50 Prozent werden 0 Prozent.](docs/bilder/player-can01.png)
 
-Der Player liest 38 gespeicherte Abläufe aus [web/traces](web/traces/). Die C-Programme erzeugen diese JSON-Dateien mit `--trace`.
-Nach Änderungen am Code aktualisiert `make traces` die Beispiele. `make web` stellt ausschließlich den Ordner `web/` auf `127.0.0.1` bereit.
+Der Player liest die gespeicherten Abläufe aus [web/traces](web/traces/). Nach Änderungen am C-Code aktualisiert `make traces` die JSON-Dateien. Lade anschließend den Player neu.
+`make web` stellt ausschließlich `web/` auf dem jeweiligen Rechner bereit. Öffne auf einem anderen Gerät den [öffentlichen Player](https://unger-robotics.github.io/c_algorithmen/).
 
 - Wähle einen Prüffall über die Schaltflächen über der Darstellung. Bei AMR zeigt die Animation Dijkstra. Die Ergebniszeile vergleicht die Zahl besuchter Knoten mit A*.
 - Nutze die Zeitleiste oder die Pfeiltasten für einzelne Schritte. Die Leertaste startet und pausiert die Wiedergabe. Über **Trace laden…** kannst du eine eigene JSON-Datei öffnen.
@@ -66,7 +74,8 @@ make debug NAME=algorithmen/graphen/dijkstra
 | --- | --- |
 | `make all` | Baut alle C17- und C++17-Programme unter `build/`. |
 | `make test` | Prüft die [Bibliothek](lib/) mit [C-Tests](tests/unit/) sowie Eingaben und Fehlerstatus mit [Python 3](tests/cli/check_cli.py). |
-| `make doku` | Erzeugt `build/doku/html/index.html` mit Doxygen und prüft öffentliche Funktionen und lokale Markdown-Dateipfade. |
+| `make doku` | Erzeugt die C-Referenz unter `build/doku/html/index.html` und prüft mit Doxygen und Python die Funktionsdokumentation und lokale Markdown-Dateipfade. |
+| `make handbuecher` | Setzt die Anwender- und Entwicklerdokumentation als zwei geprüfte A4-PDFs. |
 | `make konventionen` | Prüft zusätzlich Namen mit clang-tidy und Python mit Ruff. |
 | `make check` | Baut und testet das Projekt, prüft die Konventionen und Dateiformate, vergleicht [Terminalausgaben](tests/golden/) und erzeugt und prüft die Traces. |
 | `make memcheck` | Führt Programme und Tests mit AddressSanitizer und UndefinedBehaviorSanitizer aus. Unter Linux kommt LeakSanitizer hinzu. |
@@ -82,9 +91,24 @@ npm run test:e2e
 
 Der [Web-Workflow](.github/workflows/web.yml) prüft den Player unter dem Projektpfad `/c_algorithmen/`. Nach erfolgreichen Webtests auf `main` veröffentlicht GitHub Pages die versionierten Dateien aus `web/`. Das Kanban-Board und persönliche Lernstände gehören nicht zur Website.
 
+## Handbücher als PDF erstellen
+
+Die Quellen stehen in [docs](docs/). Für die PDF-Ausgabe verwendet [tools/handbuecher.sh](tools/handbuecher.sh) das Makefile, die Schriften und den AMR-Stil aus [schreiben_md_pdf, Stand 46c5580](https://github.com/unger-robotics/schreiben_md_pdf/commit/46c5580). Benötigt werden Git, GNU Make, Python 3, Pandoc ab 3.10, XeLaTeX mit den Paketen der Vorlage und qpdf.
+
+Falls die Vorlage noch fehlt, klone sie einmal neben dieses Projekt. Führe die Befehle im Stammordner von `c_algorithmen` aus.
+
+```sh
+git clone https://github.com/unger-robotics/schreiben_md_pdf.git ../schreiben_md_pdf
+make handbuecher
+```
+
+Bei einer vorhandenen Kopie an anderer Stelle genügt `make handbuecher SCHREIBEN_MD_PDF=/pfad/zu/schreiben_md_pdf`. Der Build liest die festgelegte Revision aus der lokalen Git-Historie. Er verändert die Vorlage nicht.
+
+Nach der Prüfung von PDF-Struktur und internen Sprungzielen liegen `Anwenderdoku.pdf` und `Entwicklerdoku.pdf` unter `output/pdf/`. Die PDFs bleiben lokal. `make doku` und `make check` funktionieren unabhängig von der Satzumgebung.
+
 ## Eigene Übungen entwickeln
 
-Lege ein Programm unter [src/anwendungen](src/anwendungen/) oder [src/algorithmen](src/algorithmen/) an. Gemeinsame C-Funktionen gehören nach [lib](lib/), ihre Quelldateien in `LIB_C` im [Makefile](Makefile). Ergänze passende Tests und eine Karte im Board. Für die Visualisierung beschreiben das [Trace-Schema](docs/trace-schema.md) und die [Entwicklerhinweise](CLAUDE.md) den Ablauf.
+Das [Beispiel zur Minimumsuche](docs/Entwicklerdoku.md#einen-eigenen-trace-erzeugen) vergleicht fünf Abstandswerte. Du kannst es unter `build/` ausprobieren, bevor du es in die Sammlung aufnimmst. Gemeinsame C-Funktionen gehören nach [lib](lib/), ihre Quelldateien in `LIB_C` im [Makefile](Makefile).
 
 ### Die vier Projektleitfäden
 
