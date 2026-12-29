@@ -7,7 +7,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Code durcharbeiten — Kanban</title>
+  <title>C lernen · Fahrzeugtechnik und Robotik</title>
   <style>
     :root {
       --bg:        #0f1420;
@@ -187,7 +187,9 @@
       border: 1px solid var(--line);
       border-radius: 6px;
       padding: 6px;
-      font: 13px/1.4 inherit;
+      font: inherit;
+      font-size: 13px;
+      line-height: 1.4;
       resize: vertical;
       min-height: 34px;
     }
@@ -253,9 +255,22 @@
 
     .empty { color: var(--muted); font-style: italic; padding: 6px 2px; }
 
+    .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 14px; margin: 0 0 14px; }
+    .topic { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 18px; }
+    .topic:last-child { border-top-color: var(--verstanden); }
+    .topic small { color: var(--accent); font-weight: 600; letter-spacing: .06em; }
+    .topic:last-child small { color: var(--verstanden); }
+    .topic h3 { font-size: 19px; margin: 6px 0; }
+    .topic p { margin: 0 0 12px; color: var(--ink); }
+    .topic a { margin-left: 12px; color: var(--accent); text-underline-offset: 3px; }
+    .exercise { color: var(--ink); margin: 4px 0 8px; font-size: 13px; }
+    .column, .card-top, .card .titel { min-width: 0; overflow-wrap: anywhere; }
+    #storage-hint { color: var(--arbeit); }
     /* ---- Responsiv ------------------------------------------------------ */
     @media (max-width: 720px) {
       .board { grid-template-columns: 1fr; }
+      .topbar { position: static; }
+      .tabs button { padding: 8px 10px; }
       .topbar h1 { margin-right: 0; width: 100%; }
       .smart-grid { grid-template-columns: 1fr; gap: 4px; }
       .smart-grid .lab { padding-top: 4px; }
@@ -286,7 +301,7 @@
 </head>
 <body>
   <header class="topbar">
-    <h1>Code durcharbeiten — Kanban<br><small>c_algorithmen · Lern-Fortschritt</small></h1>
+    <h1>Fahrzeugtechnik und Robotik<br><small>C-Algorithmen · Mein Lernstand</small></h1>
     <div class="progress" title="Anteil verstandener Dateien">
       <div class="bar"><span id="progbar"></span></div>
       <span class="count" id="progcount">0 / 0</span>
@@ -295,7 +310,7 @@
       <button id="btn-pdf" class="primary" title="Als PDF drucken">PDF</button>
       <button id="btn-export" class="ghost" title="Stand als JSON sichern">Export</button>
       <button id="btn-import" class="ghost" title="JSON-Stand laden">Import</button>
-      <button id="btn-reset" class="ghost" title="Auf Ausgangszustand zuruecksetzen">Reset</button>
+      <button id="btn-reset" class="ghost" title="Auf Ausgangszustand zurücksetzen">Reset</button>
       <input type="file" id="file-import" accept="application/json" hidden>
     </div>
   </header>
@@ -308,10 +323,27 @@
   </nav>
 
   <main>
+    <p id="storage-hint" hidden role="alert">Der Browser konnte den Lernstand nicht laden oder speichern. Sichere neue Eingaben mit Export.</p>
     <section class="view active" id="view-board" data-tab="board">
-      <h2>Board</h2>
-      <p class="hint">Karten = Codedateien. Ziehen oder mit ◀ ▶ zwischen den Spalten
-        verschieben; Checkliste abhaken (alle vier → automatisch „Verstanden").</p>
+      <h2>Was möchtest du heute prüfen?</h2>
+      <p class="hint">Starte im Projektordner <code>make lernen</code> für die Tests oder <code>make web</code> für die beiden lokalen Demos.</p>
+      <div class="topics no-print">
+        <article class="topic">
+          <small>01 · FAHRZEUGTECHNIK</small>
+          <h3>Wann sperrt CAN-01 den Sollwert?</h3>
+          <p>Vergleiche 200 und 201 mm. Prüfe danach, was sich bei 49 und 50 ms ändert.</p>
+          <button type="button" data-focus="CAN-01">CAN-Karten</button>
+          <a href="http://127.0.0.1:8000/?demo=can01_demo" target="_blank" rel="noopener">Simulation öffnen ↗</a>
+        </article>
+        <article class="topic">
+          <small>02 · ROBOTIK</small>
+          <h3>Wie kommt der AMR trotz Sperre ans Ziel?</h3>
+          <p>Vergleiche Dijkstra und A*. Sperre den Gang D–F und anschließend alle Wege nach F.</p>
+          <button type="button" data-focus="AMR-Routen">AMR-Karten</button>
+          <a href="http://127.0.0.1:8000/?demo=amr_route_demo" target="_blank" rel="noopener">Wegnetz öffnen ↗</a>
+        </article>
+      </div>
+      <p class="hint">Eine Karte steht für eine Datei. Ziehe Karten in die nächste Spalte oder nutze die Pfeile. Vier Häkchen markieren eine Karte als verstanden.</p>
       <div class="board-filter no-print" id="filter"></div>
       <div class="board" id="board"></div>
       <p style="margin-top:14px"><button id="btn-add" class="small no-print">+ Karte hinzufügen</button></p>
@@ -319,8 +351,7 @@
 
     <section class="view" id="view-roadmap" data-tab="roadmap">
       <h2>Roadmap</h2>
-      <p class="hint">Didaktische Reihenfolge der Themen mit Fortschritt (Anteil
-        „Verstanden"). Notiz und Zieldatum je Phase frei setzbar.</p>
+      <p class="hint">Starte mit den beiden Anwendungen und vertiefe dann die Grundlagen. Notiere für jedes Thema ein Ziel und einen Termin.</p>
       <div id="roadmap"></div>
     </section>
 
@@ -347,13 +378,13 @@
     "use strict";
 
     var STORE_KEY = "kanban_c_algorithmen";
-    var STATE_VERSION = 1;
+    var STATE_VERSION = 2;
 
     // ---- Themen/Phasen in didaktischer Reihenfolge ----------------------
     var KATEGORIEN = [
-      "Sortieren", "Suchen", "Datenstrukturen", "Graphen", "Rekursion",
-      "Strings", "Mathematik", "Dynamische Programmierung", "Grundlagen",
-      "Bitoperationen", "Bibliothek/Tests"
+      "CAN-01", "AMR-Routen", "Bitoperationen", "Graphen", "Datenstrukturen",
+      "Sortieren", "Suchen", "Mathematik", "Dynamische Programmierung",
+      "Rekursion", "Strings", "Grundlagen", "Bibliothek/Tests"
     ];
 
     var COLUMNS = [
@@ -370,7 +401,30 @@
     ];
 
     // ---- Seed: alle Codedateien des Repos (Pfad = stabile ID) -----------
-    var SEED = [
+    // Nur diese Karten werden einmalig zu Version 1 ergänzt. Absichtlich
+    // entfernte alte Karten fehlen auch nach dem Versionswechsel.
+    var NEU_IN_V2 = [
+      ["CAN-01", "01 · Versuchsreihe", "src/anwendungen/fahrzeugtechnik/can01_demo.c",
+       "Ändere gedanklich nur das Alter von 49 auf 50 ms. Welchen Sollwert erwartest du?"],
+      ["CAN-01", "02 · Eingaben und Einheiten", "lib/can01.h",
+       "Erkläre den Unterschied zwischen fehlender Nachricht und ungültigem Messwert."],
+      ["CAN-01", "03 · Freigabelogik", "lib/can01.c",
+       "Begründe die Vergleichsoperatoren bei 200 mm und 50 ms."],
+      ["CAN-01", "04 · Grenzfälle testen", "tests/unit/test_can01.c",
+       "Zeige mit T08, warum eine feste Ausgabe von 50 % falsch wäre."],
+      ["AMR-Routen", "01 · Wege vergleichen", "src/anwendungen/robotik/amr_route_demo.c",
+       "Zeichne den günstigsten Weg vor und nach der Sperre D–F."],
+      ["AMR-Routen", "02 · Kosten und Status", "lib/route.h",
+       "Unterscheide eine kostenlose Kante, eine fehlende Kante und Start gleich Ziel."],
+      ["AMR-Routen", "03 · Dijkstra und A*", "lib/route.c",
+       "Erkläre die Auswahl nach Wegkosten g und nach g + h."],
+      ["AMR-Routen", "04 · Wegnetz testen", "tests/unit/test_route.c",
+       "Warum ergeben acht unabhängig sperrbare Gänge 256 Kombinationen?"],
+      ["Grundlagen", "Zeilen und Bytewerte lesen", "src/grundlagen/eingabe.h"],
+      ["Grundlagen", "Hallo C++ v01", "src/grundlagen/halloC++-v01.cpp"],
+      ["Grundlagen", "Hallo C++ v02", "src/grundlagen/halloC++-v02.cpp"]
+    ];
+    var SEED = NEU_IN_V2.concat([
       ["Sortieren", "Bubblesort", "src/algorithmen/sortieren/bubblesort.c"],
       ["Sortieren", "Insertionsort", "src/algorithmen/sortieren/insertionsort.c"],
       ["Sortieren", "Selectionsort", "src/algorithmen/sortieren/selectionsort.c"],
@@ -421,7 +475,8 @@
       ["Bibliothek/Tests", "meineFkt", "lib/meineFkt.c"],
       ["Bibliothek/Tests", "Unit-Test: trace", "tests/unit/test_trace.c"],
       ["Bibliothek/Tests", "Unit-Test: meineFkt", "tests/unit/test_meinefkt.c"]
-    ];
+    ]);
+    var exercises = new Map(NEU_IN_V2.map(function (row) { return [row[2], row[3]]; }));
 
     // ---- Hilfsfunktionen ------------------------------------------------
     var uidCounter = 0;
@@ -436,8 +491,8 @@
         .replace(/"/g, "&quot;");
     }
 
-    function freshCards() {
-      return SEED.map(function (row) {
+    function freshCards(rows) {
+      return rows.map(function (row) {
         return {
           id: row[2], kategorie: row[0], titel: row[1], pfad: row[2],
           status: "offen",
@@ -450,20 +505,29 @@
     function defaultState() {
       return {
         version: STATE_VERSION,
-        cards: freshCards(),
+        cards: freshCards(SEED),
         smart: [{
           id: uid("goal"),
-          titel: "Sortierverfahren sicher beherrschen",
-          s: "Alle 6 Sortier-Algorithmen lesen, verstehen und je einmal selbst nachimplementieren.",
-          m: "6/6 Sortier-Karten in der Spalte Verstanden, je Checkliste komplett.",
-          a: "Täglich ein Algorithmus, mit dem Web-Player zur Visualisierung (make web).",
-          r: "Grundlage für Suchen, Datenstrukturen und die Prüfung.",
-          t: "Bis 2026-07-15."
+          titel: "CAN-01 am Rechner prüfen",
+          s: "Für T03, Z01, Z02 und T06 zuerst selbst den Sollwert vorhersagen.",
+          m: "Vier richtige Vorhersagen begründen und in T08 den Fahrwunsch von 37 % wiederfinden.",
+          a: "Mit make lernen vergleichen und den Grenzfall im Player zeigen.",
+          r: "Abstand, Zeit und Gültigkeit als getrennte Eingaben verstehen.",
+          t: "Bis zum Ende der ersten Lerneinheit."
+        }, {
+          id: uid("goal"),
+          titel: "AMR-Routen prüfen",
+          s: "Normalweg, Umweg und unerreichbares Ziel im Sechs-Knoten-Netz untersuchen.",
+          m: "Kosten 7 und 10 nachrechnen und für das gesperrte Ziel einen leeren Pfad erklären.",
+          a: "Die drei Varianten im Player öffnen und die besuchten Knoten zählen.",
+          r: "Bedingungen für eine zulässige Restkostenschätzung verstehen.",
+          t: "Bis zum Ende der zweiten Lerneinheit."
         }],
         todos: [
-          { id: uid("todo"), text: "Big-O (Zeit/Speicher) je Algorithmus notieren", done: false },
-          { id: uid("todo"), text: "Web-Player zu jedem Trace einmal durchspielen (make web)", done: false },
-          { id: uid("todo"), text: "make debug bei einem Absturz ausprobieren", done: false }
+          { id: uid("todo"), text: "CAN-01 mit make lernen ausführen und die Grenzpaare notieren", done: false },
+          { id: uid("todo"), text: "Übungsgrenze von 50 ms mit einem Sendetakt von 100 ms vergleichen", done: false },
+          { id: uid("todo"), text: "AMR-Wegkosten für beide erreichbaren Varianten nachrechnen", done: false },
+          { id: uid("todo"), text: "Mit make check die Ergebnisse und Schnittstellen prüfen", done: false }
         ],
         roadmap: {},
         ui: { tab: "board", filter: "alle" }
@@ -471,27 +535,76 @@
     }
 
     // ---- State laden/speichern -----------------------------------------
+    var storageBlocked = false;
     var state = loadState();
+
+    function isRecord(value) {
+      return value !== null && typeof value === "object" && !Array.isArray(value);
+    }
+
+    function prepareState(s) {
+      if (!isRecord(s) || !Array.isArray(s.cards) ||
+          (s.version !== undefined && s.version !== 1 && s.version !== STATE_VERSION)) {
+        throw new Error("Unbekanntes Format");
+      }
+      // Einen beschädigten Import ablehnen, bevor er den gültigen Stand ersetzen kann.
+      [s.smart, s.todos].forEach(function (items) {
+        if (items !== undefined && (!Array.isArray(items) || !items.every(function (item) {
+          return isRecord(item) && typeof item.id === "string";
+        }))) throw new Error("Ungültige Ziele oder Aufgaben");
+      });
+      if ((s.ui !== undefined && !isRecord(s.ui)) || (s.roadmap !== undefined && !isRecord(s.roadmap))) {
+        throw new Error("Ungültige Einstellungen");
+      }
+      var ids = new Set();
+      s.cards.forEach(function (card) {
+        if (!isRecord(card) || typeof card.id !== "string" || typeof card.titel !== "string" ||
+            (card.checks !== undefined && !isRecord(card.checks)) ||
+            ids.has(card.id) || !COLUMNS.some(function (col) { return col.key === card.status; })) {
+          throw new Error("Ungültige Karte");
+        }
+        ids.add(card.id);
+        card.checks = card.checks || {};
+      });
+      if (!s.version || s.version === 1) {
+        freshCards(NEU_IN_V2).forEach(function (card) {
+          if (!ids.has(card.id)) s.cards.push(card);
+        });
+        s.version = STATE_VERSION;
+      }
+      s.smart = s.smart || [];
+      s.todos = s.todos || [];
+      s.roadmap = s.roadmap || {};
+      s.ui = s.ui || {};
+      if (!["board", "roadmap", "smart", "todo"].includes(s.ui.tab)) s.ui.tab = "board";
+      if (!KATEGORIEN.includes(s.ui.filter)) s.ui.filter = "alle";
+      return s;
+    }
 
     function loadState() {
       try {
         var raw = localStorage.getItem(STORE_KEY);
-        if (!raw) { return defaultState(); }
-        var s = JSON.parse(raw);
-        if (!s || !Array.isArray(s.cards)) { return defaultState(); }
-        s.smart = Array.isArray(s.smart) ? s.smart : [];
-        s.todos = Array.isArray(s.todos) ? s.todos : [];
-        s.roadmap = s.roadmap || {};
-        s.ui = s.ui || { tab: "board", filter: "alle" };
-        return s;
+        return raw ? prepareState(JSON.parse(raw)) : defaultState();
       } catch (e) {
+        // Einen nicht lesbaren oder neueren Bestand beim Start niemals überschreiben.
+        storageBlocked = true;
+        document.getElementById("storage-hint").hidden = false;
         return defaultState();
       }
     }
 
     function save() {
+      if (storageBlocked) return;
       try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
-      catch (e) { /* Speicher voll/blockiert — still ignorieren */ }
+      catch (e) { document.getElementById("storage-hint").hidden = false; }
+    }
+
+    function replaceState(next) {
+      state = next;
+      storageBlocked = false;
+      document.getElementById("storage-hint").hidden = true;
+      setTab(state.ui.tab || "board");
+      renderAll();
     }
 
     function cardById(id) {
@@ -516,7 +629,8 @@
       box.innerHTML = cats.map(function (c) {
         var active = state.ui.filter === c ? " active" : "";
         var label = c === "alle" ? "Alle" : c;
-        return '<span class="chip' + active + '" data-filter="' + esc(c) + '">' + esc(label) + "</span>";
+        return '<button type="button" class="chip' + active + '" aria-pressed="' + !!active +
+          '" data-filter="' + esc(c) + '">' + esc(label) + "</button>";
       }).join("");
     }
 
@@ -569,6 +683,7 @@
           "</div>" +
           '<div class="path">' + esc(c.pfad) + "</div>" +
           '<span class="badge">' + esc(c.kategorie) + "</span>" +
+          (exercises.get(c.id) ? '<p class="exercise">' + esc(exercises.get(c.id)) + '</p>' : '') +
           '<div class="checks">' + checks + "</div>" +
           '<textarea data-notiz="' + esc(c.id) + '" placeholder="Notiz …">' + esc(c.notiz) + "</textarea>" +
         "</div>";
@@ -748,6 +863,13 @@
       draggedId = null;
     });
 
+    document.querySelector(".topics").addEventListener("click", function (e) {
+      var button = e.target.closest("button[data-focus]");
+      if (!button) return;
+      state.ui.filter = button.dataset.focus;
+      save(); renderFilter(); renderBoard();
+    });
+
     document.getElementById("filter").addEventListener("click", function (e) {
       var chip = e.target.closest(".chip[data-filter]");
       if (chip) { state.ui.filter = chip.getAttribute("data-filter"); save(); renderFilter(); renderBoard(); }
@@ -758,12 +880,12 @@
       if (!titel) { return; }
       var pfad = window.prompt("Pfad/Notiz (optional):", "") || "";
       state.cards.push({
-        id: uid("custom"), kategorie: "Grundlagen", titel: titel, pfad: pfad,
+        id: uid("custom"), kategorie: state.ui.filter === "alle" ? "Grundlagen" : state.ui.filter, titel: titel, pfad: pfad,
         status: "offen",
         checks: { gelesen: false, verstanden: false, nachgebaut: false, test: false },
         notiz: ""
       });
-      save(); renderBoard(); renderProgress();
+      save(); renderBoard(); renderProgress(); renderRoadmap();
     });
 
     // ---- Roadmap-Interaktion -------------------------------------------
@@ -851,13 +973,8 @@
       var reader = new FileReader();
       reader.onload = function () {
         try {
-          var s = JSON.parse(reader.result);
-          if (!s || !Array.isArray(s.cards)) { throw new Error("ungültig"); }
-          s.smart = Array.isArray(s.smart) ? s.smart : [];
-          s.todos = Array.isArray(s.todos) ? s.todos : [];
-          s.roadmap = s.roadmap || {};
-          s.ui = s.ui || { tab: "board", filter: "alle" };
-          state = s; save(); setTab(state.ui.tab || "board"); renderAll();
+          var next = prepareState(JSON.parse(reader.result));
+          if (window.confirm("Aktuellen Lernstand durch diesen Import ersetzen?")) replaceState(next);
         } catch (err) {
           window.alert("Datei konnte nicht gelesen werden (kein gültiger Kanban-Export).");
         }
@@ -868,7 +985,7 @@
 
     document.getElementById("btn-reset").addEventListener("click", function () {
       if (window.confirm("Wirklich auf den Ausgangszustand zurücksetzen? Aller Fortschritt geht verloren.")) {
-        state = defaultState(); save(); setTab("board"); renderAll();
+        replaceState(defaultState());
       }
     });
 

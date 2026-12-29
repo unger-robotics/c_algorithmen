@@ -1,140 +1,88 @@
-# C Algorithmen — interaktiv verstehen
+# C-Algorithmen für Fahrzeugtechnik und Robotik
 
-Eine Lernsammlung klassischer Algorithmen in C (Stand 2026, macOS). Jeder
-Algorithmus ist ein eigenständiges, kommentiertes C-Programm und kann zusätzlich
-einen **Trace** schreiben, den ein interaktiver **Web-Player** Schritt für
-Schritt animiert — zum Verstehen, nicht nur zum Nachschlagen.
+Warum liefert ein gültiger Abstand von **500 mm** bei einem Datenalter von **50 ms** einen Sollwert von **0 %**?
+Wie findet ein autonomer mobiler Roboter (AMR) einen Umweg, wenn ein Gang gesperrt ist?
 
-![Dijkstra im Web-Player](docs/bilder/player-dijkstra.png)
+Hier kannst du beide Entscheidungen im Terminal nachrechnen, im Browser Schritt für Schritt verfolgen und mit C-Tests überprüfen.
+Die Beispiele verwenden simulierte Daten. Die Grenzwerte und Wegkosten sind für die Übungen gewählt.
 
-## Idee
+| Einstieg | Im Programm prüfen | Code und Tests |
+| --- | --- | --- |
+| [CAN-01 · Motorfreigabe](docs/lernpfad.md#1-can-01) | Vergleiche bei gleichem Abstand die Fälle Z02 und T06. Eine Millisekunde entscheidet über 50 % oder 0 %. | [Demo](src/anwendungen/fahrzeugtechnik/can01_demo.c) · [Entscheidung](lib/can01.c) · [Tests](tests/unit/test_can01.c) |
+| [AMR · Routenplanung](docs/lernpfad.md#2-amr-routen) | Sperre D–F. Die Wegkosten steigen von 7 auf 10. Was geschieht, wenn kein Gang mehr nach F führt? | [Demo](src/anwendungen/robotik/amr_route_demo.c) · [Suche](lib/route.c) · [Tests](tests/unit/test_route.c) |
 
-> Die C-Programme sind die **Quelle der Wahrheit**. Mit `--trace <datei>`
-> schreiben sie ihren Ablauf als JSON; ohne das Flag laufen sie als ganz
-> normale Terminal-Programme. Ein generischer Web-Player spielt die Traces ab.
+## In zwei Schritten starten
 
-Kein WebAssembly, kein Build-Schritt fürs Frontend — nur `clang`, `make` und ein
-einfacher Python-Webserver, die auf macOS bereits vorhanden sind.
+1. Im Projektordner `make lernen` ausführen. Dafür genügen GNU Make und ein C17-Compiler. Auf dem Mac liefern die Xcode Command Line Tools beides. Die Tests laufen vor den beiden Demos.
+2. Für den grafischen Vergleich mit Python 3 `make web` starten. Danach [CAN-01](http://127.0.0.1:8000/?demo=can01_demo) oder [AMR-Routen](http://127.0.0.1:8000/?demo=amr_route_demo) öffnen. Mit `Strg+C` endet der lokale Server.
 
-## Voraussetzungen
+![Der Player zeigt Fall T06. Die gültige Messung ist 50 ms alt. Aus dem Fahrwunsch von 50 Prozent werden 0 Prozent.](docs/bilder/player-can01.png)
 
-- **macOS** mit Xcode Command Line Tools (`clang`, `make`) — `xcode-select --install`
-- **Python 3** für den lokalen Webserver (vorinstalliert)
-- ein moderner Browser
+Der Player liest 38 gespeicherte Abläufe aus [web/traces](web/traces/). Die C-Programme erzeugen diese JSON-Dateien mit `--trace`.
+Nach Änderungen am Code aktualisiert `make traces` die Beispiele. `make web` stellt ausschließlich den Ordner `web/` auf `127.0.0.1` bereit.
 
-## Schnellstart
+- Wähle einen Prüffall über die Schaltflächen über der Darstellung. Bei AMR zeigt die Animation Dijkstra. Die Ergebniszeile vergleicht die Zahl besuchter Knoten mit A*.
+- Nutze die Zeitleiste oder die Pfeiltasten für einzelne Schritte. Die Leertaste startet und pausiert die Wiedergabe. Über **Trace laden…** kannst du eine eigene JSON-Datei öffnen.
+
+## Lernen und Fortschritt festhalten
+
+Der [Lernpfad](docs/lernpfad.md) enthält Vorhersagen, Rechenwege und Prüfkriterien für beide Übungen.
+Öffne die lokale Datei [kanban_board.html](kanban_board.html) per Doppelklick im Browser. **CAN-Karten** und **AMR-Karten** zeigen jeweils vier Aufgaben zu Demo, Schnittstelle, Berechnung und Tests.
+
+Das Board funktioniert offline. Fortschritt und Notizen bleiben im Browserprofil. Sichere deinen Stand mit **Export**, bevor du Browser, Profil oder Dateipfad wechselst. **Import** liest die JSON-Sicherung wieder ein. Beim Öffnen oder Importieren eines Stands aus Version 1 werden elf neue Dateikarten einmalig ergänzt. Bestehende Ziele und eigene Karten bleiben erhalten.
+
+## Von den Grundlagen zur Anwendung
+
+Die Sammlung umfasst 46 Programme mit eigenem `main()`. Zu den beiden Anwendungen kommen 26 klassische Algorithmen und 18 Grundlagenprogramme, darunter zwei C++17-Beispiele.
+
+| Themenordner | Beispiele |
+| --- | --- |
+| [Grundlagen](src/grundlagen/) | Bitoperationen, Logik, Schaltung, Eingabeprüfung und Zahlensysteme |
+| [Graphen](src/algorithmen/graphen/) | Breitensuche, Tiefensuche und Dijkstra auf dem Wegnetz der AMR-Übung |
+| [Datenstrukturen](src/algorithmen/datenstrukturen/) | Verkettete Liste, Stack, Queue, binärer Suchbaum und Hashtabelle |
+| [Sortieren](src/algorithmen/sortieren/) | Bubble-, Insertion-, Selection-, Quick-, Merge- und Heapsort |
+| [Suchen](src/algorithmen/suchen/) | Lineare und binäre Suche |
+| [Rekursion](src/algorithmen/rekursion/) | Fibonacci-Aufrufbaum und Türme von Hanoi |
+| [Strings](src/algorithmen/strings/) | Umkehren, Palindrom-Prüfung und naive Textsuche |
+| [Mathematik](src/algorithmen/mathematik/) | Sieb des Eratosthenes, Primzahltest und größter gemeinsamer Teiler |
+| [Dynamische Programmierung](src/algorithmen/dynprog/) | Fibonacci-Tabelle und 0/1-Rucksack |
+
+## Programme ausführen und testen
+
+`NAME` ist der Pfad unter `src/` ohne Dateiendung. Ein einzelner Trace unter `build/` lässt die gespeicherten Demos unverändert.
 
 ```sh
-make                 # alle Programme nach build/ bauen
-make traces          # alle Demo-Traces nach web/traces/ erzeugen
-make web             # Player unter http://127.0.0.1:8000/ servieren
-```
-
-Einzelnes Programm bauen und im Terminal ausführen:
-
-```sh
+make run NAME=anwendungen/fahrzeugtechnik/can01_demo
+make trace NAME=anwendungen/robotik/amr_route_demo OUT=build/amr.json
 make run NAME=algorithmen/sortieren/quicksort
+make debug NAME=algorithmen/graphen/dijkstra
 ```
 
-Einen Trace gezielt neu erzeugen:
+| Befehl | Was er tut |
+| --- | --- |
+| `make all` | Baut alle C17- und C++17-Programme unter `build/`. |
+| `make test` | Prüft die [Bibliothek](lib/) mit [C-Tests](tests/unit/) sowie Eingaben und Fehlerstatus mit [Python 3](tests/cli/check_cli.py). |
+| `make doku` | Erzeugt `build/doku/html/index.html` mit Doxygen und prüft öffentliche Funktionen und lokale Markdown-Dateipfade. |
+| `make konventionen` | Prüft zusätzlich Namen mit clang-tidy und Python mit Ruff. |
+| `make check` | Baut und testet das Projekt, prüft die Konventionen und Dateiformate, vergleicht [Terminalausgaben](tests/golden/) und erzeugt und prüft die Traces. |
+| `make memcheck` | Führt Programme und Tests mit AddressSanitizer und UndefinedBehaviorSanitizer aus. Unter Linux kommt LeakSanitizer hinzu. |
+
+Die Browserprüfung läuft separat mit Node.js, npm und Playwright. Für den Player selbst genügt der Python-Server.
 
 ```sh
-make trace NAME=algorithmen/sortieren/quicksort OUT=web/traces/quicksort.json
+npm ci
+npx playwright install chromium
+npm run lint
+npm run test:e2e
 ```
 
-Ein Programm automatisch debuggen — läuft nicht-interaktiv unter `lldb`; bei
-einem Absturz (Segfault/Assert) gibt es selbsttätig einen Backtrace mit
-Datei:Zeile aus, sonst die normale Ausgabe:
+## Eigene Übungen entwickeln
 
-```sh
-make debug NAME=algorithmen/sortieren/quicksort
-make debug NAME=algorithmen/sortieren/quicksort ARGS='--trace /tmp/t.json'
-```
+Lege ein Programm unter [src/anwendungen](src/anwendungen/) oder [src/algorithmen](src/algorithmen/) an. Gemeinsame C-Funktionen gehören nach [lib](lib/), ihre Quelldateien in `LIB_C` im [Makefile](Makefile). Ergänze passende Tests und eine Karte im Board. Für die Visualisierung beschreiben das [Trace-Schema](docs/trace-schema.md) und die [Entwicklerhinweise](CLAUDE.md) den Ablauf.
 
-## Web-Player
+### Die vier Projektleitfäden
 
-`make web` starten, dann <http://127.0.0.1:8000/> öffnen (der Webserver ist
-nötig — direktes Öffnen per `file://` blockiert das Laden der Traces). Oben den
-Algorithmus wählen.
-
-- **▶ / ⏸** abspielen / pausieren · **◀ ▶❘** Schritt zurück/vor · **⏮** zum Anfang
-- **Timeline** an beliebige Stelle springen · **Tempo** Schritte pro Sekunde
-- Tastatur: **Leertaste** play/pause, **←/→** Einzelschritt
-- „Trace laden…" zeigt einen selbst erzeugten Trace direkt an
-
-![Bubblesort im Web-Player](docs/bilder/player-bubblesort.png)
-
-## Enthaltene Algorithmen
-
-| Thema | Algorithmen |
-|-------|-------------|
-| Sortieren | Bubble-, Insertion-, Selection-, Quick-, Merge-, Heapsort |
-| Suchen | lineare Suche, binäre Suche |
-| Datenstrukturen | verkettete Liste, Stack, Queue, binärer Suchbaum, Hashtabelle |
-| Graphen | Breitensuche (BFS), Tiefensuche (DFS), Dijkstra |
-| Rekursion | Fibonacci-Aufrufbaum, Türme von Hanoi |
-| Strings | Umkehren, Palindrom-Prüfung, naive Textsuche |
-| Mathematik | Sieb des Eratosthenes, Primzahltest, ggT (Euklid) |
-| Dynamische Programmierung | Fibonacci-Tabelle, 0/1-Rucksack |
-| Grundlagen (visualisiert) | Bitoperationen (UND/ODER/XOR/Einerkomplement/Verschiebung), Logik-Wahrheitstabelle, Lotto 6 aus 49, Schaltung |
-
-Die Visualisierung wählt anhand der Sicht (`view`) im Trace einen Renderer:
-`array` (Balken bzw. Buchstaben), `tree` (Baum/Liste/Stack/Queue/Hash), `graph`,
-`bits` (Bit-Reihen), `logik` (Wahrheitstabelle), `lotto` (Zahlengitter) und
-`schaltung` (Schaltbild). Das Trace-Format ist in
-[docs/trace-schema.md](docs/trace-schema.md) beschrieben; neue Algorithmen, die
-eine vorhandene Sicht nutzen, brauchen keine Frontend-Änderung.
-
-## Tests
-
-Zwei lokal aufrufbare Test-Kategorien, die auch in der CI laufen:
-
-```sh
-make test        # Logik: assert-basierte Unit-Tests (tests/unit/) — Exit≠0 bei Fehler
-make memcheck    # Speicher: alle Programme + Tests unter ASan/UBSan (LSan nur Linux)
-```
-
-- **Logik** — `tests/unit/*.c` sind eigenständige assert-Programme für die
-  `lib/`-API (`meineFkt`-Arithmetik, `trace`-Lebenszyklus). Die Algorithmen in
-  `src/` selbst sind bewusst self-contained (lokale/`static`-Logik) und werden
-  über ihre Terminal-Ausgabe gegen eingecheckte Referenzen geprüft
-  (`tools/check-golden.sh`).
-- **Speicher** — `tools/check-memory.sh` baut jedes Programm und jeden Unit-Test
-  mit Address-/UndefinedBehavior-Sanitizer und führt es aus (Demos auch mit
-  `--trace`). Lecks (LeakSanitizer) werden nur unter Linux erkannt; auf macOS
-  greifen lokal ASan/UBSan, die Leak-Prüfung übernimmt die CI.
-
-Weitere Gates: `tools/check-hygiene.sh` (Konventionen), `tools/check-traces.py`
-(Trace-Schema), ESLint + Playwright fürs Frontend (`npm run lint`,
-`npm run test:e2e`).
-
-## Projektstruktur
-
-```
-.
-├── Makefile            portabler Auto-Discovery-Build (clang, build/)
-├── lib/                meineFkt (Helfer) + trace (JSON-Trace-Bibliothek)
-├── src/
-│   ├── algorithmen/    die Algorithmen-Sammlung (thematisch gruppiert)
-│   └── grundlagen/     ältere C-Lernbeispiele (Bitoperationen, Logik …)
-├── web/                interaktiver Player (HTML/CSS/JS) + traces/
-├── tests/              golden/ (Terminal-Ausgaben), unit/ (C-Unit-Tests), e2e/ (Player)
-├── tools/              gen-traces.sh, debug.sh, check-{golden,traces,hygiene,memory}.sh
-└── docs/               Trace-Schema, Tabellen, Bilder
-```
-
-## Grundlagen-Beispiele
-
-Unter `src/grundlagen/` liegen die ursprünglichen Lernprogramme: bitweise
-Operatoren, Logik-/Zahlensystem-Tabellen, Eingabeprüfung u. a. Sie werden vom
-selben `make all` gebaut. Mehrere davon sind ebenfalls interaktiv visualisiert
-(Bitoperationen, Logik, Lotto, Schaltung — siehe Tabelle oben); die übrigen
-(z. B. Hallo-Welt, Eingabeprüfung) laufen nur im Terminal.
-
-## Eigene Algorithmen hinzufügen
-
-1. C-Datei unter `src/algorithmen/<thema>/` anlegen, `#include "trace.h"`.
-2. `trace_init(argc, argv)`, dann `trace_begin(...)`, eine `trace_init_*`-Funktion
-   und die passenden `trace_*`-Events einstreuen (siehe vorhandene Beispiele).
-3. In `tools/gen-traces.sh` eine `run`-Zeile ergänzen.
-4. `make traces && make web`.
+1. [Fahrzeugtechnik und Robotik – Software, Standards und Lernprioritäten](docs/konventionen/Fahrzeugtechnik-Robotik-Software-und-Standards.md)
+2. [Namenskonventionen](docs/konventionen/namenskonventionen_fahrzeugtechnik_robotik.md)
+3. [Kommentarregeln und Schnittstellen](docs/konventionen/kommentar_konventionen_fahrzeugtechnik_robotik.md)
+4. [Python, C und C++ lokal testen und mit Git sichern](docs/konventionen/Python-C-Cpp-lokal-testen-mit-Git.md)

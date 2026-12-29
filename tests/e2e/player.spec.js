@@ -59,6 +59,9 @@ test("CAN-01 zeigt beide Grenzen, Restdaten und den variablen Wunsch", async ({ 
   await expect(page.locator("#status")).toContainText("37 %");
   await page.locator("#reset").click();
   await expect(page.locator("#command")).toHaveText("–");
+  await page.getByRole("button", { name: "T06", exact: true }).click();
+  await expect(page.locator("#age")).toHaveText("50 ms");
+  await expect(page.locator("#sample-reason")).toContainText("Datenalter");
 });
 
 test("AMR schaltet zwischen Normalweg, Umweg und unerreichbarem Ziel um", async ({ page }) => {
@@ -71,4 +74,13 @@ test("AMR schaltet zwischen Normalweg, Umweg und unerreichbarem Ziel um", async 
   await expect(page.locator("#status")).toContainText("Ziel unerreichbar");
   await page.getByRole("button", { name: "Alle Gänge frei" }).click();
   await expect(page.locator("#status")).toContainText("Kosten 7");
+});
+
+test("CAN-01 und AMR passen auf ein schmales Display", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const demo of ["amr_route_demo", "can01_demo"]) {
+    await page.goto("/?demo=" + demo);
+    await expect(page.locator("#cases button[aria-pressed=true]")).toBeVisible();
+    expect(await page.evaluate(() => globalThis.document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  }
 });

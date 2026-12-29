@@ -10,7 +10,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 work=$(mktemp -d)
-trap 'rm -f "$work/text" "$work/src"; rmdir "$work"' EXIT
+trap 'rm -f "$work/text" "$work/src" "$work/utf8"; rmdir "$work"' EXIT
 fail=0
 note() { echo "  - $1"; fail=1; }
 
@@ -23,8 +23,10 @@ fi
 git ls-files '*.c' '*.cpp' '*.h' '*.js' '*.css' '*.html' '*.md' '*.yml' '*.sh' '*.py' '*.json' > "$work/text"
 while IFS= read -r f; do
   [ -f "$f" ] || continue
-  if awk '/\r$/{exit 1}' "$f"; then :; else note "CRLF-Zeilenenden: $f"; fi
-  iconv -f utf-8 -t utf-8 "$f" > /dev/null 2>&1 || note "kein gueltiges UTF-8: $f"
+  if LC_ALL=C awk '/\r$/{exit 1}' "$f"; then :; else note "CRLF-Zeilenenden: $f"; fi
+  # macOS-iconv kann bei Ausgabe nach /dev/null ein mehrbyteiges Zeichen
+  # an der Puffergrenze fälschlich ablehnen. Eine reguläre Datei vermeidet das.
+  iconv -f utf-8 -t utf-8 "$f" > "$work/utf8" 2>&1 || note "kein gueltiges UTF-8: $f"
 done < "$work/text"
 
 # 3. Quellcode-Konventionen
