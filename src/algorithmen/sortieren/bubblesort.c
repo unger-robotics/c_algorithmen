@@ -17,7 +17,7 @@ int main(int argc, char **argv) {
   int a[] = {5, 2, 8, 1, 9, 3, 7, 4, 6};
   int n = (int)(sizeof a / sizeof a[0]);
 
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("bubblesort", "Bubblesort", "array");
   trace_init_array(a, n);
   trace_note("Bubblesort: benachbarte Elemente vergleichen und ggf. tauschen.");
@@ -34,8 +34,7 @@ int main(int argc, char **argv) {
   }
   trace_mark_sorted(0);
   trace_done();
-  trace_finish();
 
   drucke("Sortiert: ", a, n);
-  return 0;
+  return trace_finish();
 }

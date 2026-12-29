@@ -11,7 +11,7 @@ int main(int argc, char **argv) {
   int n = (int)(sizeof a / sizeof a[0]);
   int gesucht = 14;
 
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("binaeresuche", "Binäre Suche", "array");
   trace_init_array(a, n);
   trace_note("Binäre Suche nach 14 im sortierten Feld: Suchbereich halbieren.");
@@ -28,9 +28,8 @@ int main(int argc, char **argv) {
     else                        { hi = mid - 1; }   /* linke Hälfte  */
   }
   trace_done();
-  trace_finish();
 
   if (pos >= 0) printf("Wert %d gefunden an Position %d.\n", gesucht, pos);
   else          printf("Wert %d nicht gefunden.\n", gesucht);
-  return 0;
+  return trace_finish();
 }

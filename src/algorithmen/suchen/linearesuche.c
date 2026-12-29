@@ -10,7 +10,7 @@ int main(int argc, char **argv) {
   int n = (int)(sizeof a / sizeof a[0]);
   int gesucht = 8;
 
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("linearesuche", "Lineare Suche", "array");
   trace_init_array(a, n);
   trace_note("Lineare Suche nach 8: jedes Element der Reihe nach prüfen.");
@@ -21,9 +21,8 @@ int main(int argc, char **argv) {
     if (a[i] == gesucht) { trace_found(i); pos = i; break; }
   }
   trace_done();
-  trace_finish();
 
   if (pos >= 0) printf("Wert %d gefunden an Position %d.\n", gesucht, pos);
   else          printf("Wert %d nicht gefunden.\n", gesucht);
-  return 0;
+  return trace_finish();
 }

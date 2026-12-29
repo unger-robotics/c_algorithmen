@@ -31,32 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Programme mit Sanitizern bauen und ausführen
-        run: |
-          set -e
-          export ASAN_OPTIONS=detect_leaks=1
-          export UBSAN_OPTIONS=print_stacktrace=1
-          SAN="-fsanitize=address,undefined -fno-sanitize-recover=all -g"
-          mkdir -p /tmp/san
-          for f in $(git ls-files 'src/**/*.c'); do
-            b=/tmp/san/$(echo "$f" | tr '/' '_')
-            cc $SAN -std=c17 -Ilib -o "$b" "$f" lib/trace.c lib/meineFkt.c -lm
-            case "$f" in *eingabe-user-pruefen*) echo "skip interaktiv: $f"; continue ;; esac
-            echo "run: $f"
-            "$b" < /dev/null > /dev/null
-            "$b" --trace /tmp/t.json < /dev/null > /dev/null
-          done
-          for f in $(git ls-files 'src/**/*.cpp'); do
-            b=/tmp/san/$(echo "$f" | tr '/' '_')
-            c++ $SAN -std=c++17 -Ilib -o "$b" "$f" -lm
-            echo "run: $f"; "$b" < /dev/null > /dev/null
-          done
-          # Unit-Tests (tests/unit) ebenfalls unter den Sanitizern (inkl. LSan).
-          for f in $(git ls-files 'tests/unit/*.c'); do
-            b=/tmp/san/$(echo "$f" | tr '/' '_')
-            cc $SAN -std=c17 -Ilib -o "$b" "$f" lib/trace.c lib/meineFkt.c -lm
-            echo "run-test: $f"; "$b" < /dev/null > /dev/null
-          done
-          echo "Sanitizer: alle Programme sauber."
+        run: make memcheck
 
   cppcheck:
     name: cppcheck

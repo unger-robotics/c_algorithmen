@@ -18,7 +18,7 @@ static int fib(int n, int parent, const char *seite) {
 }
 
 int main(int argc, char **argv) {
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("fibonacci", "Fibonacci (Aufrufbaum)", "tree");
   trace_init_layout("tree");
   trace_note("Rekursive Fibonacci: jeder Knoten ist ein Aufruf fib(n).");
@@ -26,8 +26,7 @@ int main(int argc, char **argv) {
   int n = 5;
   int ergebnis = fib(n, -1, NULL);
   trace_done();
-  trace_finish();
 
   printf("fib(%d) = %d\n", n, ergebnis);
-  return 0;
+  return trace_finish();
 }

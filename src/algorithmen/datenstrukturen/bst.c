@@ -47,7 +47,7 @@ static void freigeben(Node *n) {   // Baum post-order freigeben: erst Kinder, da
 }
 
 int main(int argc, char **argv) {
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("bst", "Binärer Suchbaum", "tree");
   trace_init_layout("tree");
   trace_note("BST: kleinere Werte nach links, größere nach rechts einfügen.");
@@ -60,11 +60,10 @@ int main(int argc, char **argv) {
   trace_note("Suche nach 7: dem Vergleichspfad von der Wurzel folgen.");
   suchen(root, 7);
   trace_done();
-  trace_finish();
 
   printf("Inorder (sortiert): ");
   inorder(root);
   printf("\n");
   freigeben(root);
-  return 0;
+  return trace_finish();
 }

@@ -42,7 +42,7 @@ static void drucke(const char *titel) {
 }
 
 int main(int argc, char **argv) {
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("mergesort", "Mergesort", "array");
   trace_init_array(a, n);
   trace_note("Mergesort: rekursiv halbieren und sortierte Hälften zusammenführen.");
@@ -51,7 +51,6 @@ int main(int argc, char **argv) {
 
   for (int i = 0; i < n; i++) trace_mark_sorted(i);
   trace_done();
-  trace_finish();
   drucke("Sortiert: ");
-  return 0;
+  return trace_finish();
 }

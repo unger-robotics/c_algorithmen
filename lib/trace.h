@@ -26,7 +26,7 @@
 extern "C" {
 #endif
 
-/* --trace <datei> in argv suchen und Datei oeffnen. 1 = aktiv, 0 = aus. */
+/* --trace <datei> in argv suchen und Datei oeffnen. 1 = aktiv, 0 = aus, -1 = Fehler. */
 int  trace_init(int argc, char **argv);
 int  trace_is_active(void);
 
@@ -77,7 +77,7 @@ void trace_bitcol(int col);
 /* view "logik": eine Zeile einer Wahrheitstabelle */
 void trace_truthrow(const int *werte, int n);
 
-void trace_finish(void);
+int trace_finish(void);
 
 #ifdef __cplusplus
 }

@@ -16,7 +16,7 @@ int main(int argc, char **argv) {
   int a[] = {5, 2, 8, 1, 9, 3, 7, 4, 6};
   int n = (int)(sizeof a / sizeof a[0]);
 
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("selectionsort", "Selectionsort", "array");
   trace_init_array(a, n);
   trace_note("Selectionsort: kleinstes Element des Rests suchen und nach vorne tauschen.");
@@ -36,8 +36,7 @@ int main(int argc, char **argv) {
   }
   trace_mark_sorted(n - 1);
   trace_done();
-  trace_finish();
 
   drucke("Sortiert: ", a, n);
-  return 0;
+  return trace_finish();
 }

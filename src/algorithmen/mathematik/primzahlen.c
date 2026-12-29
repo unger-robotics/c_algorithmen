@@ -16,7 +16,7 @@ int main(int argc, char **argv) {
   int a[64], n = N - 1;
   for (int i = 0; i < n; i++) a[i] = i + 2;
 
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("primzahlen", "Primzahltest (Probedivision)", "array");
   trace_init_array(a, n);
   trace_note("Jede Zahl einzeln testen: teilbar durch 2..sqrt(n)?");
@@ -27,10 +27,9 @@ int main(int argc, char **argv) {
     else { a[i] = 0; trace_set(i, 0); }       /* zusammengesetzt -> streichen */
   }
   trace_done();
-  trace_finish();
 
   printf("Primzahlen bis %d:", N);
   for (int i = 0; i < n; i++) if (a[i] != 0) printf(" %d", a[i]);
   printf("\n");
-  return 0;
+  return trace_finish();
 }

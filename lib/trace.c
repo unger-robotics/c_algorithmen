@@ -11,12 +11,16 @@ static int   first_event = 1;
 int trace_is_active(void) { return tf != NULL; }
 
 int trace_init(int argc, char **argv) {
-  for (int i = 1; i + 1 < argc; i++) {
+  for (int i = 1; i < argc; i++) {
     if (strcmp(argv[i], "--trace") == 0) {
+      if (i + 1 >= argc || argv[i + 1][0] == '\0') {
+        fputs("trace: Dateiname fehlt.\n", stderr);
+        return -1;
+      }
       tf = fopen(argv[i + 1], "w");
       if (!tf) {
         fprintf(stderr, "trace: konnte '%s' nicht oeffnen\n", argv[i + 1]);
-        return 0;
+        return -1;
       }
       return 1;
     }
@@ -162,9 +166,13 @@ void trace_bitcol(int col)                   { if (!tf) return; ev_begin("bitcol
 /* --- logik (Wahrheitstabelle) -------------------------------------------- */
 void trace_truthrow(const int *werte, int n) { if (!tf) return; ev_begin("trow"); ev_ints("v", werte, n); ev_end(); }
 
-void trace_finish(void) {
-  if (!tf) return;
+int trace_finish(void) {
+  if (!tf) return 0;
   fputs("\n]\n}\n", tf);
-  fclose(tf);
+  int fehler = ferror(tf);
+  // Bei gepufferter Ausgabe kann der Fehler erst beim Schließen auftreten.
+  if (fclose(tf) != 0) fehler = 1;
   tf = NULL;
+  if (fehler) fputs("trace: Schreiben fehlgeschlagen.\n", stderr);
+  return fehler ? 1 : 0;
 }

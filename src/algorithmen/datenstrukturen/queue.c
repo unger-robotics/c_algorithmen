@@ -24,7 +24,7 @@ static int dequeue(void) {
 }
 
 int main(int argc, char **argv) {
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("queue", "Queue (FIFO)", "tree");
   trace_init_layout("chain-h");
   trace_note("Queue: enqueue hängt hinten an, dequeue nimmt vorne weg.");
@@ -35,10 +35,9 @@ int main(int argc, char **argv) {
   trace_note("enqueue(9) hängt hinten an.");
   enqueue(9);
   trace_done();
-  trace_finish();
 
   printf("Queue von vorne: ");
   for (int i = kopf; i < ende; i++) printf("%d ", werte[i]);
   printf("\n");
-  return 0;
+  return trace_finish();
 }

@@ -47,7 +47,7 @@ static void drucke(const char *titel) {
 }
 
 int main(int argc, char **argv) {
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("quicksort", "Quicksort", "array");
   trace_init_array(a, n);
   trace_note("Quicksort: um ein Pivot partitionieren, dann beide Hälften rekursiv sortieren.");
@@ -55,7 +55,6 @@ int main(int argc, char **argv) {
   quicksort(0, n - 1);
 
   trace_done();
-  trace_finish();
   drucke("Sortiert: ");
-  return 0;
+  return trace_finish();
 }

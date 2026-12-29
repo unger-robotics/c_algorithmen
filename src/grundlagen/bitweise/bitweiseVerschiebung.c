@@ -10,7 +10,7 @@ int main(int argc, char **argv) {
   int in[12], t[12];
   bits_of((unsigned)x, in, W);
 
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("bitweiseVerschiebung", "Bitweise Verschiebung (<< >>)", "bits");
   trace_init_none();
   trace_bitrow(0, "x = 41", in, W);
@@ -27,7 +27,6 @@ int main(int argc, char **argv) {
   trace_note("Linksschieben um 3 (× 8)."); trace_bitrow(4, lbl, t, W);
 
   trace_done();
-  trace_finish();
 
   printf("\nBitweise Verschiebung\n\n");
   printf("x      = %3d = 0b", x);      print_bits(in, W); printf("\n");
@@ -35,5 +34,5 @@ int main(int argc, char **argv) {
   bits_of((unsigned)(x >> 1), t, W); printf("x >> 1 = %3d = 0b", x >> 1); print_bits(t, W); printf("\n");
   bits_of((unsigned)(x << 2), t, W); printf("x << 2 = %3d = 0b", x << 2); print_bits(t, W); printf("\n");
   bits_of((unsigned)(x << 3), t, W); printf("x << 3 = %3d = 0b", x << 3); print_bits(t, W); printf("\n");
-  return 0;
+  return trace_finish();
 }

@@ -11,7 +11,7 @@ int main(int argc, char **argv) {
   int UND, ODER, XOR, NEG;
 
   /* --- Trace (view "logik"): Wahrheitstabelle zeilenweise --- */
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("logik-v02", "Logik: UND / ODER / XOR / NEG", "logik");
   trace_init_none();
   trace_note("Wahrheitstabelle: alle Eingangskombinationen E1,E2 durchgehen.");
@@ -21,7 +21,6 @@ int main(int argc, char **argv) {
       trace_truthrow(v, 6);
     }
   trace_done();
-  trace_finish();
 
   printf("%s", msg);
 
@@ -39,5 +38,5 @@ int main(int argc, char **argv) {
     NEG = E1;
     printf("  %d  %d  \n", E1, !NEG);
   }
-  return 0;
+  return trace_finish();
 }

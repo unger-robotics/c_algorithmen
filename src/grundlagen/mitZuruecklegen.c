@@ -11,7 +11,7 @@
 #define DIM 6       // Anzahl Ziehungen
 
 int main(int argc, char **argv) {
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   srand(trace_is_active() ? 12345u : (unsigned)time(NULL));
 
   int ziehung[DIM] = {0};
@@ -30,7 +30,6 @@ int main(int argc, char **argv) {
     trace_mark_sorted(ziehung[i] - 1);
   }
   trace_done();
-  trace_finish();
 
   /* --- Terminal-Ausgabe (Markdown / LaTeX / CSV) --- */
   printf("\nUrnenmodell mit Zuruecklegen - Lotto 6 aus 49\n");
@@ -48,5 +47,5 @@ int main(int argc, char **argv) {
   printf("Ziehung;Inhalt\n");
   for (int i = 0; i < DIM; i++) printf("%d;%d\n", i + 1, ziehung[i]);
 
-  return 0;
+  return trace_finish();
 }

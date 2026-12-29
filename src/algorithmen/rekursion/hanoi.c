@@ -29,7 +29,7 @@ static void hanoi(int n, char von, char nach, char ueber, int parent, const char
 }
 
 int main(int argc, char **argv) {
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("hanoi", "Türme von Hanoi", "tree");
   trace_init_layout("tree");
   trace_note("Türme von Hanoi: rekursiv n-1 Scheiben umlagern, größte bewegen, wieder auflegen.");
@@ -37,8 +37,7 @@ int main(int argc, char **argv) {
   int n = 3;
   hanoi(n, 'A', 'C', 'B', -1, NULL);
   trace_done();
-  trace_finish();
 
   printf("Türme von Hanoi mit %d Scheiben: %d Züge.\n", n, zuege);
-  return 0;
+  return trace_finish();
 }

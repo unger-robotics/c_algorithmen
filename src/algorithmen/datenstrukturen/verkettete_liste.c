@@ -9,7 +9,7 @@
 typedef struct Knoten { int wert; int id; struct Knoten *next; } Knoten;
 
 int main(int argc, char **argv) {
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("verkettete_liste", "Verkettete Liste", "tree");
   trace_init_layout("chain-h");
   trace_note("Verkettete Liste: Knoten per next-Zeiger anhängen, dann suchen.");
@@ -36,12 +36,11 @@ int main(int argc, char **argv) {
     if (k->wert == gesucht) { trace_found(k->id); break; }
   }
   trace_done();
-  trace_finish();
 
   printf("Liste: ");
   for (Knoten *k = kopf; k; k = k->next) printf("%d -> ", k->wert);
   printf("NULL\n");
 
   for (Knoten *k = kopf; k; ) { Knoten *nx = k->next; free(k); k = nx; }
-  return 0;
+  return trace_finish();
 }

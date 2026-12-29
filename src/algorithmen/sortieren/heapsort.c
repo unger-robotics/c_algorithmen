@@ -36,7 +36,7 @@ static void drucke(const char *titel) {
 }
 
 int main(int argc, char **argv) {
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("heapsort", "Heapsort", "array");
   trace_init_array(a, n);
   trace_note("Heapsort: Max-Heap aufbauen, dann Wurzel ans Ende tauschen und Heap reparieren.");
@@ -52,7 +52,6 @@ int main(int argc, char **argv) {
   }
   trace_mark_sorted(0);
   trace_done();
-  trace_finish();
   drucke("Sortiert: ");
-  return 0;
+  return trace_finish();
 }

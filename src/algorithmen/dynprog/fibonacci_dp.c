@@ -10,7 +10,7 @@ int main(int argc, char **argv) {
   int n = 12;
   int f[32], init[32] = {0};
 
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("fibonacci_dp", "Fibonacci (DP-Tabelle)", "array");
   trace_init_array(init, n + 1);
   trace_note("Tabelle f[i] = f[i-1] + f[i-2] von links füllen.");
@@ -25,8 +25,7 @@ int main(int argc, char **argv) {
   }
   trace_found(n);
   trace_done();
-  trace_finish();
 
   printf("fib(%d) = %d\n", n, f[n]);
-  return 0;
+  return trace_finish();
 }

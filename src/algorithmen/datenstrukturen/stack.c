@@ -22,7 +22,7 @@ static int pop(void) {
 }
 
 int main(int argc, char **argv) {
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("stack", "Stack (LIFO)", "tree");
   trace_init_layout("chain-v");
   trace_note("Stack: push legt oben auf, pop nimmt das oberste Element.");
@@ -33,10 +33,9 @@ int main(int argc, char **argv) {
   trace_note("push(9) legt wieder oben auf.");
   push(9);
   trace_done();
-  trace_finish();
 
   printf("Stack von oben: ");
   for (int i = top; i >= 0; i--) printf("%d ", werte[i]);
   printf("\n");
-  return 0;
+  return trace_finish();
 }

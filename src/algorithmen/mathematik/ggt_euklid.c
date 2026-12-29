@@ -10,7 +10,7 @@ int main(int argc, char **argv) {
   int a = 48, b = 36;
   int arr[2] = { a, b };
 
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("ggt_euklid", "ggT (Euklid)", "array");
   trace_init_array(arr, 2);
   trace_pointer("a", 0);
@@ -26,8 +26,7 @@ int main(int argc, char **argv) {
   }
   trace_mark_sorted(0);
   trace_done();
-  trace_finish();
 
   printf("ggT(48, 36) = %d\n", a);
-  return 0;
+  return trace_finish();
 }

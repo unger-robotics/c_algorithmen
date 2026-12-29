@@ -1,88 +1,80 @@
-# ju -- 2026 -- Makefile  (macOS / clang)
-# Portabler Auto-Discovery-Build: jedes .c/.cpp unter src/ wird zu einem
-# eigenen Programm in build/ (gleiche Unterordner-Struktur).
-# Getestet mit Apple clang + GNU Make 3.81.
-
+# ju -- 2026 -- Makefile (GNU Make ab 3.81)
 CC       := cc
 CXX      := c++
 WARN     := -Wall -Wextra -Wno-missing-field-initializers
-CFLAGS   := $(WARN) -std=c17   -O0 -g -Ilib
+CFLAGS   := $(WARN) -std=c17 -O0 -g -Ilib
 CXXFLAGS := $(WARN) -std=c++17 -O0 -g -Ilib
 LDLIBS   := -lm
-
-BUILD := build
-# Gemeinsame Bibliothek, in jedes Programm mitkompiliert.
-LIB_C := lib/meineFkt.c lib/trace.c
-
-# Auto-Discovery: keine handgepflegte Ziel-Liste mehr.
-SRCS_C   := $(shell find src -name '*.c')
-SRCS_CPP := $(shell find src -name '*.cpp')
+BUILD    := build
+OBJ      := $(BUILD)/obj
+LIB_C    := lib/trace.c lib/meineFkt.c lib/route.c
+SRCS_C   := $(sort $(shell find src -name '*.c'))
+SRCS_CPP := $(sort $(shell find src -name '*.cpp'))
 BIN_C    := $(patsubst src/%.c,$(BUILD)/%,$(SRCS_C))
 BIN_CPP  := $(patsubst src/%.cpp,$(BUILD)/%,$(SRCS_CPP))
+TEST_SRC := $(wildcard tests/unit/*.c)
+TEST_BIN := $(patsubst tests/unit/%.c,$(BUILD)/tests/%,$(TEST_SRC))
+LIB_OBJ  := $(patsubst %.c,$(OBJ)/%.o,$(LIB_C))
+OBJECTS  := $(patsubst %.c,$(OBJ)/%.o,$(SRCS_C) $(TEST_SRC)) \
+            $(patsubst %.cpp,$(OBJ)/%.o,$(SRCS_CPP)) $(LIB_OBJ)
 
 all: $(BIN_C) $(BIN_CPP)
 
-$(BUILD)/%: src/%.c $(LIB_C)
+# Eine Abhängigkeitsdatei pro Quelle erfasst auch indirekt verwendete Header.
+-include $(OBJECTS:.o=.d)
+
+$(OBJ)/%.o: %.c Makefile
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -o $@ $< $(LIB_C) $(LDLIBS)
+	$(CC) $(CFLAGS) $(SAN) -MMD -MP -c $< -o $@
 
-# Unit-Tests (Logik) liegen unter tests/unit/ und damit AUSSERHALB des
-# src-Auto-Discovery: sie sind nicht Teil von 'make all' und bekommen kein
-# Trace/Golden/Manifest. Eigene Variablen + eigener build/tests-Unterbaum.
-TEST_SRC := $(wildcard tests/unit/*.c)
-TEST_BIN := $(patsubst tests/unit/%.c,$(BUILD)/tests/%,$(TEST_SRC))
-
-$(BUILD)/tests/%: tests/unit/%.c $(LIB_C)
+$(OBJ)/%.o: %.cpp Makefile
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -o $@ $< $(LIB_C) $(LDLIBS)
+	$(CXX) $(CXXFLAGS) $(SAN) -MMD -MP -c $< -o $@
 
-# C++-Beispiele sind eigenstaendig (nutzen die C-Trace-Lib nicht).
-$(BUILD)/%: src/%.cpp
+# Aus dem Archiv werden nur tatsächlich benötigte Module gelinkt.
+$(BUILD)/liblernen.a: $(LIB_OBJ)
+	$(AR) rcs $@ $^
+
+$(BIN_C): $(BUILD)/%: $(OBJ)/src/%.o $(BUILD)/liblernen.a
 	@mkdir -p $(dir $@)
-	$(CXX) $(CXXFLAGS) -o $@ $< $(LDLIBS)
+	$(CC) $(SAN) $(LDFLAGS) -o $@ $^ $(LDLIBS)
 
-# Ein Programm bauen und ausfuehren:
-#   make run NAME=grundlagen/modulo
+$(BIN_CPP): $(BUILD)/%: $(OBJ)/src/%.o
+	@mkdir -p $(dir $@)
+	$(CXX) $(SAN) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+
+$(TEST_BIN): $(BUILD)/tests/%: $(OBJ)/tests/unit/%.o $(BUILD)/liblernen.a
+	@mkdir -p $(dir $@)
+	$(CC) $(SAN) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+
 run: $(BUILD)/$(NAME)
-	@./$(BUILD)/$(NAME)
+	@./$(BUILD)/$(NAME) $(ARGS)
 
-# Trace fuer den Web-Player erzeugen:
-#   make trace NAME=algorithmen/sortieren/bubblesort OUT=web/traces/bubblesort.json
 trace: $(BUILD)/$(NAME)
-	@./$(BUILD)/$(NAME) --trace $(OUT)
+	@test -n "$(OUT)" && grep -q 'trace_begin(' "src/$(NAME).c" || \
+	  { echo "NAME mit Trace-Unterstützung und OUT angeben." >&2; exit 1; }
+	@./$(BUILD)/$(NAME) --trace "$(OUT)"
 	@echo "Trace -> $(OUT)"
 
-# Auto-Debug: ein Programm mit Datei:Zeile-Symbolen nicht-interaktiv unter lldb
-# laufen lassen; bei Absturz automatischer Backtrace. Logik in tools/debug.sh.
-#   make debug NAME=algorithmen/sortieren/quicksort
-#   make debug NAME=algorithmen/sortieren/quicksort ARGS='--trace /tmp/t.json'
 debug:
 	@sh tools/debug.sh "$(NAME)" $(ARGS)
 
-# Alle Demo-Traces (neu) erzeugen.
 traces: all
-	@sh tools/gen-traces.sh
+	@BUILD="$(BUILD)" sh tools/gen-traces.sh
 
-# Web-Player lokal servieren (Pflicht wegen fetch/CORS):
-#   danach http://localhost:8000/web/ oeffnen
 web:
 	@echo "Web-Player:  http://localhost:8000/web/"
 	@python3 -m http.server 8000
 
-# Logik-Tests: alle Unit-Tests bauen und ausfuehren (Exit != 0 bei Fehler).
-test: $(TEST_BIN)
-	@fail=0; for t in $(TEST_BIN); do \
-	  echo "== $$t =="; "$$t" || fail=1; \
-	done; \
-	[ $$fail -eq 0 ] && echo "Unit-Tests: alle bestanden." \
-	  || { echo "Unit-Tests: FEHLER."; exit 1; }
+test: $(TEST_BIN) $(BUILD)/grundlagen/eingabe-user-pruefen \
+      $(BUILD)/grundlagen/eingabe-user-pruefen-v02 $(BUILD)/algorithmen/graphen/dijkstra
+	@set -e; for t in $(TEST_BIN); do "$$t"; done
+	@python3 tests/cli/check_cli.py "$(BUILD)"
 
-# Speicher-Check: alle Programme + Unit-Tests mit ASan/UBSan bauen und laufen
-# lassen (LSan nur unter Linux). Logik steckt im Skript (auch ohne Make nutzbar).
 memcheck:
 	@sh tools/check-memory.sh
 
 clean:
-	rm -rf $(BUILD)
+	rm -rf build
 
 .PHONY: all run trace traces web debug test memcheck clean

@@ -16,7 +16,7 @@ int main(int argc, char **argv) {
   int a[] = {5, 2, 8, 1, 9, 3, 7, 4, 6};
   int n = (int)(sizeof a / sizeof a[0]);
 
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("insertionsort", "Insertionsort", "array");
   trace_init_array(a, n);
   trace_note("Insertionsort: jedes Element in die sortierte linke Teilfolge einfügen.");
@@ -36,8 +36,7 @@ int main(int argc, char **argv) {
   }
   for (int i = 0; i < n; i++) trace_mark_sorted(i);
   trace_done();
-  trace_finish();
 
   drucke("Sortiert: ", a, n);
-  return 0;
+  return trace_finish();
 }

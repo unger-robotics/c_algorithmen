@@ -10,7 +10,7 @@ int main(int argc, char **argv) {
   bits_of((unsigned)A, a, W);
   for (int i = 0; i < W; i++) r[i] = -1;
 
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("bitweisesEinerkomplement", "Einerkomplement (~)", "bits");
   trace_init_none();
   trace_bitrow(0, "Wert = 10", a, W);
@@ -19,10 +19,9 @@ int main(int argc, char **argv) {
   for (int c = 0; c < W; c++) { trace_bitcol(c); int v = a[c] ? 0 : 1; trace_bitset(1, c, v); r[c] = v; }
   trace_note("~10 = 0b11110101 (unsigned 245). Als vorzeichenbehaftete 8-Bit-Zahl (+1) entspricht das -11.");
   trace_done();
-  trace_finish();
 
   printf("\nEinerkomplement (~)\n\n");
   printf("Wert  =  %3d = 0b", A);   print_bits(a, W); printf("\n");
   printf("~Wert = %4d = 0b", ~A);   print_bits(r, W); printf("   (unsigned 8-Bit: 245, signed: -11)\n");
-  return 0;
+  return trace_finish();
 }

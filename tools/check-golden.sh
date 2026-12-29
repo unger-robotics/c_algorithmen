@@ -21,19 +21,20 @@ while IFS= read -r p; do
   fi
   name=$(echo "$p" | tr '/' '_')
   exp="$GOLDEN/$name.txt"
-  if [ "$mode" = update ]; then
-    "$bin" < /dev/null > "$exp" 2>&1 || true
+  got=$(mktemp)
+  if ! "$bin" < /dev/null > "$got" 2>&1; then
+    echo "FEHLER beim Ausführen: $p" >&2
+    cat "$got" >&2
+    fail=1
+  elif [ "$mode" = update ]; then
+    cat "$got" > "$exp"
     echo "golden aktualisiert: $name.txt"
-  else
-    got=$(mktemp)
-    "$bin" < /dev/null > "$got" 2>&1 || true
-    if [ ! -f "$exp" ]; then
-      echo "FEHLT golden: $exp"; fail=1
-    elif ! diff -u "$exp" "$got" > /dev/null 2>&1; then
-      echo "ABWEICHUNG: $p"; diff -u "$exp" "$got" | head -20; fail=1
-    fi
-    rm -f "$got"
+  elif [ ! -f "$exp" ]; then
+    echo "FEHLT golden: $exp"; fail=1
+  elif ! diff -u "$exp" "$got"; then
+    echo "ABWEICHUNG: $p"; fail=1
   fi
+  rm -f "$got"
 done < "$LIST"
 
 if [ "$mode" = check ]; then

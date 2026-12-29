@@ -14,7 +14,7 @@ static int id2key[256];
 static int idc = 0;
 
 int main(int argc, char **argv) {
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("hashtabelle", "Hashtabelle (Chaining)", "tree");
   trace_init_layout("hash");
   trace_note("Hashtabelle: Schlüssel per h(k)=k mod 5 auf Buckets verteilen.");
@@ -38,7 +38,6 @@ int main(int argc, char **argv) {
     if (id2key[id] == gesucht) { trace_found(id); pos = k; break; }
   }
   trace_done();
-  trace_finish();
 
   for (int b = 0; b < B; b++) {
     printf("Bucket[%d]:", b);
@@ -46,5 +45,5 @@ int main(int argc, char **argv) {
     printf("\n");
   }
   printf("17 %s (Bucket %d, Kettenposition %d)\n", pos >= 0 ? "gefunden" : "nicht gefunden", h, pos);
-  return 0;
+  return trace_finish();
 }

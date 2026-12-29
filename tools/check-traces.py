@@ -48,8 +48,7 @@ def check_trace(path):
         for i, ev in enumerate(events):
             if not isinstance(ev, dict) or not isinstance(ev.get("t"), str):
                 err(f"{path.name}: event[{i}] hat kein String-Feld 't'")
-        if not any(isinstance(ev, dict) and ev.get("t") == "done"
-                   for ev in events):
+        if events and (not isinstance(events[-1], dict) or events[-1].get("t") != "done"):
             err(f"{path.name}: kein abschliessendes 'done'-Event")
 
 

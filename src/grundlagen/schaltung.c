@@ -11,7 +11,7 @@ int main(int argc, char **argv) {
   int lampe = 0, schaltkombination = 0;
   int zaehler = 0;
 
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("schaltung", "Schaltung: (s1|s2)&((s3&s4)|((s5|s6)&s7))", "schaltung");
   trace_init_none();
   trace_note("Alle 128 Schalterstellungen durchprobieren; die Lampe leuchtet, wenn der Ausdruck wahr ist.");
@@ -40,8 +40,7 @@ int main(int argc, char **argv) {
         }
 
   trace_done();
-  trace_finish();
 
   printf("Schaltkombination gesamt: %d - Lampe ON: %d\n", schaltkombination, zaehler);
-  return 0;
+  return trace_finish();
 }

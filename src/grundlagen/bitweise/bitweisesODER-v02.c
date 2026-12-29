@@ -31,7 +31,7 @@ int main(int argc, char **argv) {
   bits_of(E1, a, W); bits_of(E2, b, W);
   for (int i = 0; i < W; i++) r[i] = -1;
 
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("bitweisesODER-v02", "Bitweises ODER (|) v02", "bits");
   trace_init_none();
   trace_bitrow(0, "E1 = 12", a, W);
@@ -40,14 +40,13 @@ int main(int argc, char **argv) {
   trace_note("Spaltenweise ODER: Ergebnisbit 1, wenn mindestens ein Bit 1 ist.");
   for (int c = 0; c < W; c++) { trace_bitcol(c); int v = a[c] | b[c]; trace_bitset(2, c, v); r[c] = v; }
   trace_done();
-  trace_finish();
 
   printf("\nbitweises ODER (|)\n\n");
   printf("  Operanden   DEZ   HEX   BIN\n");
   printf("  #           %3u   0x%x   0b%s\n", E1,   E1,   binstr(E1,   puffer, sizeof puffer));
   printf("  ODER        %3u   0x%x   0b%s\n", E2,   E2,   binstr(E2,   puffer, sizeof puffer));
   printf("  Erg.        %3u   0x%x   0b%s\n", oder, oder, binstr(oder, puffer, sizeof puffer));
-  return 0;
+  return trace_finish();
 }
 /* Ausgabe
 bitweises ODER (|)

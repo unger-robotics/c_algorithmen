@@ -11,7 +11,7 @@ int main(int argc, char **argv) {
   char muster[] = "GOR";
   int n = (int)strlen(text), m = (int)strlen(muster);
 
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("naive_suche", "Naive Textsuche", "array");
   trace_init_string(text);
   trace_note("Muster \"GOR\" an jeder Position anlegen und vergleichen.");
@@ -33,9 +33,8 @@ int main(int argc, char **argv) {
     }
   }
   trace_done();
-  trace_finish();
 
   if (pos >= 0) printf("Muster \"%s\" gefunden ab Position %d.\n", muster, pos);
   else          printf("Muster \"%s\" nicht gefunden.\n", muster);
-  return 0;
+  return trace_finish();
 }

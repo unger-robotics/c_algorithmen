@@ -10,7 +10,7 @@ int main(int argc, char **argv) {
   char s[] = "ALGORITHMUS";
   int n = (int)strlen(s);
 
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("string_umkehr", "String umkehren", "array");
   trace_init_string(s);
   trace_note("Zwei Zeiger von außen nach innen, Zeichen paarweise tauschen.");
@@ -25,8 +25,7 @@ int main(int argc, char **argv) {
   }
   for (int i = 0; i < n; i++) trace_mark_sorted(i);
   trace_done();
-  trace_finish();
 
   printf("Umgekehrt: %s\n", s);
-  return 0;
+  return trace_finish();
 }

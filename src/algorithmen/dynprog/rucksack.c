@@ -14,7 +14,7 @@ int main(int argc, char **argv) {
   int anzahl = (int)(sizeof gewicht / sizeof gewicht[0]);
   int dp[32] = {0}, init[32] = {0};
 
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("rucksack", "0/1-Rucksack (DP)", "array");
   trace_init_array(init, W + 1);
   trace_note("dp[w] = bester Wert bei Kapazität w; Index = Kapazität 0..W.");
@@ -33,8 +33,7 @@ int main(int argc, char **argv) {
   }
   trace_found(W);
   trace_done();
-  trace_finish();
 
   printf("Maximaler Wert bei Kapazität %d: %d\n", W, dp[W]);
-  return 0;
+  return trace_finish();
 }

@@ -10,7 +10,7 @@ int main(int argc, char **argv) {
   char s[] = "RENTNER";
   int n = (int)strlen(s);
 
-  trace_init(argc, argv);
+  if (trace_init(argc, argv) < 0) return 1;
   trace_begin("palindrom", "Palindrom-Prüfung", "array");
   trace_init_string(s);
   trace_note("Zeichen von außen nach innen vergleichen.");
@@ -30,8 +30,7 @@ int main(int argc, char **argv) {
     trace_note("Ungleiches Paar gefunden → kein Palindrom.");
   }
   trace_done();
-  trace_finish();
 
   printf("\"%s\" ist %s Palindrom.\n", s, ist_palindrom ? "ein" : "kein");
-  return 0;
+  return trace_finish();
 }
