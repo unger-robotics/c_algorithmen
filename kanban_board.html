@@ -262,7 +262,8 @@
     .topic:last-child small { color: var(--verstanden); }
     .topic h3 { font-size: 19px; margin: 6px 0; }
     .topic p { margin: 0 0 12px; color: var(--ink); }
-    .topic a { margin-left: 12px; color: var(--accent); text-underline-offset: 3px; }
+    .topic-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+    .topic a { color: var(--accent); text-underline-offset: 3px; }
     .exercise { color: var(--ink); margin: 4px 0 8px; font-size: 13px; }
     .column, .card-top, .card .titel { min-width: 0; overflow-wrap: anywhere; }
     #storage-hint { color: var(--arbeit); }
@@ -326,21 +327,27 @@
     <p id="storage-hint" hidden role="alert">Der Browser konnte den Lernstand nicht laden oder speichern. Sichere neue Eingaben mit Export.</p>
     <section class="view active" id="view-board" data-tab="board">
       <h2>Was möchtest du heute prüfen?</h2>
-      <p class="hint">Starte im Projektordner <code>make lernen</code> für die Tests oder <code>make web</code> für die beiden lokalen Demos.</p>
+      <p class="hint">Die Online-Demos laufen direkt im Browser. Für die lokale Version starte <code>make web</code> im Projektordner. Mit <code>make lernen</code> prüfst du beide Übungen im Terminal.</p>
       <div class="topics no-print">
         <article class="topic">
           <small>01 · FAHRZEUGTECHNIK</small>
           <h3>Wann sperrt CAN-01 den Sollwert?</h3>
           <p>Vergleiche 200 und 201 mm. Prüfe danach, was sich bei 49 und 50 ms ändert.</p>
-          <button type="button" data-focus="CAN-01">CAN-Karten</button>
-          <a href="http://127.0.0.1:8000/?demo=can01_demo" target="_blank" rel="noopener">Simulation öffnen ↗</a>
+          <div class="topic-actions">
+            <button type="button" data-focus="CAN-01">CAN-Karten</button>
+            <a href="https://unger-robotics.github.io/c_algorithmen/?demo=can01_demo" target="_blank" rel="noopener noreferrer">Online öffnen ↗</a>
+            <a href="http://127.0.0.1:8000/?demo=can01_demo" target="_blank" rel="noopener noreferrer">Lokal öffnen ↗</a>
+          </div>
         </article>
         <article class="topic">
           <small>02 · ROBOTIK</small>
           <h3>Wie kommt der AMR trotz Sperre ans Ziel?</h3>
           <p>Vergleiche Dijkstra und A*. Sperre den Gang D–F und anschließend alle Wege nach F.</p>
-          <button type="button" data-focus="AMR-Routen">AMR-Karten</button>
-          <a href="http://127.0.0.1:8000/?demo=amr_route_demo" target="_blank" rel="noopener">Wegnetz öffnen ↗</a>
+          <div class="topic-actions">
+            <button type="button" data-focus="AMR-Routen">AMR-Karten</button>
+            <a href="https://unger-robotics.github.io/c_algorithmen/?demo=amr_route_demo" target="_blank" rel="noopener noreferrer">Online öffnen ↗</a>
+            <a href="http://127.0.0.1:8000/?demo=amr_route_demo" target="_blank" rel="noopener noreferrer">Lokal öffnen ↗</a>
+          </div>
         </article>
       </div>
       <p class="hint">Eine Karte steht für eine Datei. Ziehe Karten in die nächste Spalte oder nutze die Pfeile. Vier Häkchen markieren eine Karte als verstanden.</p>

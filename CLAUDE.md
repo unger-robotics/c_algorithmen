@@ -44,6 +44,20 @@ git diff --exit-code -- web/traces ':(exclude)web/traces/mitZuruecklegen.json'
 - Für die Browserprüfung einmalig `npm ci` und `npx playwright install chromium` ausführen. `npm run lint` und `npm run test:e2e` prüfen Player und Tests. Playwright startet einen eigenen lokalen Server für den Player und öffnet das Board in isolierten Browserprofilen.
 - Die [Workflows](.github/workflows/) prüfen Build, Analyse, Dateihygiene und Browser. Die zusätzliche lokale Namensprüfung verwendet [namen.yaml](tests/konventionen/namen.yaml). Sie ist unabhängig von der allgemeinen `.clang-tidy`-Konfiguration.
 
+## GitHub Pages
+
+Der [Web-Workflow](.github/workflows/web.yml) verpackt den versionierten Inhalt von `web/` und testet ihn unter `/c_algorithmen/`.
+Bei Pushes auf `main` und manuellen Läufen auf `main` im Originalrepository veröffentlicht der Job `deploy` nach bestandenen Webprüfungen das getestete Paket.
+Pull Requests erhalten keine Berechtigung zur Veröffentlichung. Das persönliche Board bleibt eine lokale Datei.
+
+So prüfst du die [öffentliche Seite](https://unger-robotics.github.io/c_algorithmen/) in einem frischen Browserprofil. Der Schrägstrich am Ende der URL gehört zum Projektpfad.
+
+```sh
+PLAYER_URL=https://unger-robotics.github.io/c_algorithmen/ npm run test:e2e -- tests/e2e/player.spec.js
+```
+
+Falls die Startseite oder eine Fachanwendung nach der Veröffentlichung ausfällt, den betroffenen Commit auf `main` mit einem Gegencommit zurücknehmen. Anschließend den Web-Workflow und beide Direktlinks erneut prüfen.
+
 ## Konventionen
 
 Die [vier Projektleitfäden](docs/konventionen/) gelten für Fachbegriffe, Einheiten, Namensgebung, Kommentare und Tests.

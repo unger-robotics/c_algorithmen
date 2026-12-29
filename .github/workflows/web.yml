@@ -1,37 +1,76 @@
 # ju -- 2026 -- web.yml
-# Lintet die Player-Skripte und testet den Player im echten Browser (Playwright).
+# Nur aus dem geprüften Player auf main entsteht die öffentliche Website.
 name: web
 
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
 
 jobs:
   lint:
     name: JS-Lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          node-version: 20
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: 24
           cache: npm
       - run: npm ci
       - name: Syntax-Check (node --check)
         run: |
           for f in web/js/*.js; do node --check "$f"; done
-      - name: ESLint
-        run: npx eslint web/js tests/e2e playwright.config.js
+      - run: npm run lint
 
   e2e:
     name: Playwright-E2E
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          node-version: 20
+          persist-credentials: false
+      - name: Traces prüfen und ausschließlich versionierte Player-Dateien bereitstellen
+        run: |
+          python3 tools/check-traces.py
+          test -z "$(find web -type l -print -quit)"
+          mkdir -p build/pages/c_algorithmen
+          git archive --format=tar HEAD:web | tar -xf - -C build/pages/c_algorithmen
+          test -s build/pages/c_algorithmen/index.html
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: 24
           cache: npm
       - run: npm ci
       - name: Chromium installieren
         run: npx playwright install --with-deps chromium
-      - name: Player im Browser testen (startet python3-Webserver selbst)
-        run: npx playwright test
+      - name: Player unter /c_algorithmen/ und lokales Board testen
+        env:
+          PAGES_PREVIEW: '1'
+        run: npm run test:e2e
+      - name: Getesteten Player für GitHub Pages hochladen
+        if: github.repository == 'unger-robotics/c_algorithmen' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
+        with:
+          path: build/pages/c_algorithmen
+
+  deploy:
+    name: Web-Player veröffentlichen
+    if: github.repository == 'unger-robotics/c_algorithmen' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [lint, e2e]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    steps:
+      - name: Auf GitHub Pages veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1

@@ -9,7 +9,10 @@ test("Player spielt jeden Algorithmus fehlerfrei bis zum Ende ab", async ({ page
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   page.on("pageerror", (e) => errors.push(String(e)));
 
-  await page.goto("/");
+  await page.goto("./");
+  // Erst nach dem ersten Trace wechseln, damit der Standardaufruf auf Pages
+  // nicht mit dem nächsten Laden desselben Beispiels konkurriert.
+  await expect(page.locator("#meta")).not.toBeEmpty();
 
   const select = page.locator("#algo");
   // Manifest geladen -> Dropdown gefüllt
@@ -48,7 +51,7 @@ test("Player spielt jeden Algorithmus fehlerfrei bis zum Ende ab", async ({ page
 });
 
 test("CAN-01 zeigt beide Grenzen, Restdaten und den variablen Wunsch", async ({ page }) => {
-  await page.goto("/?demo=can01_demo");
+  await page.goto("./?demo=can01_demo");
   for (const [id, expected] of [["T02", 50], ["T03", 0], ["Z01", 50], ["Z02", 50], ["T06", 0], ["Z03", 0], ["T08", 37]]) {
     await page.getByRole("button", { name: id, exact: true }).click();
     await expect(page.locator("#sample-id")).toHaveText(id);
@@ -65,7 +68,7 @@ test("CAN-01 zeigt beide Grenzen, Restdaten und den variablen Wunsch", async ({ 
 });
 
 test("AMR schaltet zwischen Normalweg, Umweg und unerreichbarem Ziel um", async ({ page }) => {
-  await page.goto("/?demo=amr_route_demo");
+  await page.goto("./?demo=amr_route_demo");
   await expect(page.locator("#status")).toContainText("Weg A-C-D-F · Kosten 7");
   await page.getByRole("button", { name: "D–F gesperrt" }).click();
   await expect(page.locator("#status")).toContainText("Weg A-C-F · Kosten 10");
@@ -79,7 +82,7 @@ test("AMR schaltet zwischen Normalweg, Umweg und unerreichbarem Ziel um", async 
 test("CAN-01 und AMR passen auf ein schmales Display", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const demo of ["amr_route_demo", "can01_demo"]) {
-    await page.goto("/?demo=" + demo);
+    await page.goto("./?demo=" + demo);
     await expect(page.locator("#cases button[aria-pressed=true]")).toBeVisible();
     expect(await page.evaluate(() => globalThis.document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   }

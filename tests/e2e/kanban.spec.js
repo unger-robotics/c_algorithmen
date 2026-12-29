@@ -25,7 +25,11 @@ test("Board deckt die Quelldateien ab und speichert Fortschritt pro Fachthema", 
   expect((await cards.locator(".path").allTextContents()).sort()).toEqual(files);
   for (const [topic, demo] of [["AMR-Routen", "amr_route_demo"], ["CAN-01", "can01_demo"]]) {
     const button = page.locator('[data-focus="' + topic + '"]');
-    await expect(button.locator("+ a")).toHaveAttribute("href", "http://127.0.0.1:8000/?demo=" + demo);
+    const links = page.locator(".topic-actions").filter({ has: button });
+    await expect(links.getByRole("link", { name: /Online/ }))
+      .toHaveAttribute("href", "https://unger-robotics.github.io/c_algorithmen/?demo=" + demo);
+    await expect(links.getByRole("link", { name: /Lokal/ }))
+      .toHaveAttribute("href", "http://127.0.0.1:8000/?demo=" + demo);
     await button.click();
     await expect(cards).toHaveCount(4);
     await expect(cards.locator(".exercise")).toHaveCount(4);

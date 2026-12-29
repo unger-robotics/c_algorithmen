@@ -1,5 +1,9 @@
 # C-Algorithmen für Fahrzeugtechnik und Robotik
 
+**[Web-Player öffnen](https://unger-robotics.github.io/c_algorithmen/)** · [CAN-01](https://unger-robotics.github.io/c_algorithmen/?demo=can01_demo) · [AMR-Routen](https://unger-robotics.github.io/c_algorithmen/?demo=amr_route_demo)
+
+Alle 38 Beispiele laufen direkt im Browser. Für die Online-Version brauchst du weder eine Installation noch ein GitHub-Konto.
+
 Warum liefert ein gültiger Abstand von **500 mm** bei einem Datenalter von **50 ms** einen Sollwert von **0 %**?
 Wie findet ein autonomer mobiler Roboter (AMR) einen Umweg, wenn ein Gang gesperrt ist?
 
@@ -11,7 +15,7 @@ Die Beispiele verwenden simulierte Daten. Die Grenzwerte und Wegkosten sind für
 | [CAN-01 · Motorfreigabe](docs/lernpfad.md#1-can-01) | Vergleiche bei gleichem Abstand die Fälle Z02 und T06. Eine Millisekunde entscheidet über 50 % oder 0 %. | [Demo](src/anwendungen/fahrzeugtechnik/can01_demo.c) · [Entscheidung](lib/can01.c) · [Tests](tests/unit/test_can01.c) |
 | [AMR · Routenplanung](docs/lernpfad.md#2-amr-routen) | Sperre D–F. Die Wegkosten steigen von 7 auf 10. Was geschieht, wenn kein Gang mehr nach F führt? | [Demo](src/anwendungen/robotik/amr_route_demo.c) · [Suche](lib/route.c) · [Tests](tests/unit/test_route.c) |
 
-## In zwei Schritten starten
+## Lokal testen und eigene Änderungen ansehen
 
 1. Im Projektordner `make lernen` ausführen. Dafür genügen GNU Make und ein C17-Compiler. Auf dem Mac liefern die Xcode Command Line Tools beides. Die Tests laufen vor den beiden Demos.
 2. Für den grafischen Vergleich mit Python 3 `make web` starten. Danach [CAN-01](http://127.0.0.1:8000/?demo=can01_demo) oder [AMR-Routen](http://127.0.0.1:8000/?demo=amr_route_demo) öffnen. Mit `Strg+C` endet der lokale Server.
@@ -67,7 +71,7 @@ make debug NAME=algorithmen/graphen/dijkstra
 | `make check` | Baut und testet das Projekt, prüft die Konventionen und Dateiformate, vergleicht [Terminalausgaben](tests/golden/) und erzeugt und prüft die Traces. |
 | `make memcheck` | Führt Programme und Tests mit AddressSanitizer und UndefinedBehaviorSanitizer aus. Unter Linux kommt LeakSanitizer hinzu. |
 
-Die Browserprüfung läuft separat mit Node.js, npm und Playwright. Für den Player selbst genügt der Python-Server.
+Die Browserprüfung läuft separat mit Node.js, npm und Playwright. Für den lokalen Player selbst genügt der Python-Server.
 
 ```sh
 npm ci
@@ -75,6 +79,8 @@ npx playwright install chromium
 npm run lint
 npm run test:e2e
 ```
+
+Der [Web-Workflow](.github/workflows/web.yml) prüft den Player unter dem Projektpfad `/c_algorithmen/`. Nach erfolgreichen Webtests auf `main` veröffentlicht GitHub Pages die versionierten Dateien aus `web/`. Das Kanban-Board und persönliche Lernstände gehören nicht zur Website.
 
 ## Eigene Übungen entwickeln
 
