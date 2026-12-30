@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "lint": "eslint web/js tests/e2e playwright.config.js",
+    "pretest:e2e": "make check-handbuecher",
     "test:e2e": "playwright test"
   },
   "devDependencies": {

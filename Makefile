@@ -110,9 +110,25 @@ SCHREIBEN_MD_PDF ?= $(firstword $(wildcard ../schreiben_md_pdf ../schreiben_md_p
 handbuecher:
 	@sh tools/handbuecher.sh "$(SCHREIBEN_MD_PDF)"
 
-.PHONY: handbuecher
+# Nur die zwei geprüften Ausgaben gelangen in den versionierten Webordner.
+HANDBUCH_DATEIEN := docs/Anwenderdoku.md docs/Entwicklerdoku.md tools/handbuecher.sh \
+  docs/bilder/player-bubblesort.png docs/bilder/player-can01.png docs/bilder/player-amr.png \
+  web/pdf/anwenderhandbuch.pdf web/pdf/entwicklerhandbuch.pdf
 
-check: all test konventionen
+handbuecher-web: handbuecher
+	@mkdir -p web/pdf
+	@cp output/pdf/Anwenderdoku.pdf web/pdf/anwenderhandbuch.pdf
+	@cp output/pdf/Entwicklerdoku.pdf web/pdf/entwicklerhandbuch.pdf
+	@shasum -a 256 $(HANDBUCH_DATEIEN) > docs/handbuecher.sha256
+	@echo "Webausgaben und Prüfsummen aktualisiert. Bitte Seiten und Links prüfen."
+
+check-handbuecher:
+	@shasum -a 256 $(HANDBUCH_DATEIEN) | cmp -s - docs/handbuecher.sha256 || { \
+	  echo "Handbuchquellen oder PDFs weichen ab. Mit make handbuecher-web neu setzen und prüfen." >&2; exit 1; }
+
+.PHONY: handbuecher handbuecher-web check-handbuecher
+
+check: all test konventionen check-handbuecher
 	@sh tools/check-hygiene.sh
 	@sh tools/check-golden.sh
 	@sh tools/gen-traces.sh

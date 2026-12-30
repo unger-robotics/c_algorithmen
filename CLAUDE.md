@@ -48,7 +48,7 @@ git diff --exit-code -- web/traces ':(exclude)web/traces/mitZuruecklegen.json'
 
 - Aktualisiere bei geänderten Bedienelementen die Anwenderdokumentation und die zugehörigen Bildschirmaufnahmen. Gleiche bei geänderten Beispielen die Entwicklerdokumentation, den Lernpfad, das [Trace-Schema](docs/trace-schema.md) und die Tests ab.
 - `make doku` prüft Markdown-Dateipfade und C-Schnittstellen. `make handbuecher` setzt die beiden Anleitungen über [tools/handbuecher.sh](tools/handbuecher.sh) mit der festgelegten Git-Version von `unger-robotics/schreiben_md_pdf`. Die [README](README.md#handbücher-als-pdf-erstellen) beschreibt die Einrichtung.
-- Bearbeite die Markdown-Quellen unter `docs/`. Die Kommentare `<!-- Seitenwechsel -->` legen nur im PDF einen Seitenwechsel fest. Prüfe nach dem Satz auch die Seitenumbrüche und ausgehenden URLs. Die erzeugten Dateien unter `output/pdf/` bleiben lokal.
+- Bearbeite die Markdown-Quellen unter `docs/`. Die Kommentare `<!-- Seitenwechsel -->` legen nur im PDF einen Seitenwechsel fest. Prüfe nach dem Satz auch die Seitenumbrüche und ausgehenden URLs. Die Vorschau unter `output/pdf/` bleibt lokal. Mit `make handbuecher-web` beide PDFs unter `web/pdf/` und `docs/handbuecher.sha256` aktualisieren. Seitenzahlen in README und Projektkarte abgleichen. Mit `make check-handbuecher` prüfen und gemeinsam mit den Quellen committen.
 
 ## GitHub Pages
 

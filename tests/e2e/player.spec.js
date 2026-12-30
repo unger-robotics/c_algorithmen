@@ -2,6 +2,7 @@
 // Smoke-Test des Web-Players: jeden Algorithmus aus dem Manifest laden, bis ans
 // Ende abspielen (alle Events durch den Renderer schicken) und sicherstellen,
 // dass kein Renderer fehlt und keine JS-Konsolen-/Laufzeitfehler auftreten.
+import { readFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
 
 test("Player spielt jeden Algorithmus fehlerfrei bis zum Ende ab", async ({ page }) => {
@@ -100,4 +101,20 @@ test("Beide Websites verweisen auf Projektkarte, Lernpfad und Quellcode", async 
     .toHaveAttribute("href", repo + "/blob/main/docs/lernpfad.md");
   await expect(project.getByRole("link", { name: "Quellcode auf GitHub" })).toHaveAttribute("href", repo);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.messlabor.cloud/c-algorithmen/");
+});
+
+test("Beide Handbücher lassen sich als vollständige PDFs herunterladen", async ({ page }) => {
+  await page.goto("./?demo=can01_demo");
+  for (const name of ["Anwenderhandbuch", "Entwicklerhandbuch"]) {
+    const file = name.toLowerCase() + ".pdf";
+    const link = page.getByRole("link", { name: name + " (PDF)", exact: true });
+    await expect(link).toHaveAttribute("href", "pdf/" + file);
+    await expect(link).toHaveAttribute("type", "application/pdf");
+    const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
+    expect(download.suggestedFilename()).toBe("c-algorithmen-" + file);
+    const expected = await readFile(new URL("../../web/pdf/" + file, import.meta.url));
+    const actual = await readFile(await download.path());
+    expect(actual.subarray(0, 5).toString()).toBe("%PDF-");
+    expect(actual.equals(expected), file + " weicht vom geprüften PDF ab").toBe(true);
+  }
 });

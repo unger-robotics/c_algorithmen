@@ -10,7 +10,7 @@ tags: [Web-Player, CAN-01, AMR, Kanban]
 
 ## Der erste Versuch im Browser
 
-Öffne den [Player im Messlabor](https://www.messlabor.cloud/c-algorithmen/) oder auf [GitHub Pages](https://unger-robotics.github.io/c_algorithmen/). Die 38 Beispiele laufen auf Computer und Smartphone ohne Anmeldung oder Installation. Über **Messlabor** unten im Player kommst du zur [Projektkarte](https://www.messlabor.cloud/#c-algorithmen), über **Lernpfad** zu den Rechenwegen.
+Öffne den [Player im Messlabor](https://www.messlabor.cloud/c-algorithmen/) oder auf [GitHub Pages](https://unger-robotics.github.io/c_algorithmen/). Die 38 Beispiele laufen ohne Anmeldung. Unten im Player findest du beide PDF-Handbücher zum Download und den **Lernpfad** mit den Rechenwegen. Über **Messlabor** gelangst du zur [Projektkarte](https://www.messlabor.cloud/#c-algorithmen).
 
 1. Wähle oben unter **Algorithmus** den Eintrag **CAN-01 · Motorfreigabe**.
 2. Tippe auf **Z02**. Lies den Abstand, das Datenalter und den Sollwert ab.

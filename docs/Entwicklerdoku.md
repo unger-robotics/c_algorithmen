@@ -160,13 +160,13 @@ npm run lint
 npm run test:e2e
 ```
 
-Playwright startet den Testserver auf Port 38246. Fünf Tests prüfen den Player, vier das lokale Board. Für die manuelle Kontrolle dient `make web` auf Port 8000.
+Playwright startet den Testserver auf Port 38246. Sechs Tests prüfen Player und Downloads, vier das lokale Board. Für die manuelle Kontrolle dient `make web` auf Port 8000.
 
 ### Ein Player an zwei Adressen
 
 Der Workflow `.github/workflows/web.yml` testet die Dateien aus `web/` unter `/c_algorithmen/`. Nur erfolgreiche Webtests auf `main` im Originalprojekt erlauben die Veröffentlichung auf GitHub Pages. Pull Requests bleiben davon ausgenommen.
 
-Das Messlabor übernimmt denselben Stand separat unter `/c-algorithmen/`. Relative Pfade laden CSS, Skripte und JSON von der jeweiligen Website. Board, Handbücher und Lernstände bleiben außerhalb des Webpakets.
+Das Messlabor übernimmt denselben Stand unter `/c-algorithmen/`. Der Player lädt beide Handbücher aus `pdf/` auf der jeweiligen Website. Board und Lernstände bleiben lokal.
 
 ### Öffentliche Abnahme nach der Veröffentlichung
 
@@ -178,7 +178,7 @@ do
 done
 ```
 
-Die Tests prüfen 38 Abläufe, Direktlinks, Navigation und Breiten von 320 und 390 Pixeln. Öffne anschließend auf der [Projektkarte](https://www.messlabor.cloud/#c-algorithmen) beide Übungen.
+Die Tests prüfen 38 Abläufe, Direktlinks und schmale Displays. Sie vergleichen die Downloads mit `web/pdf/`. Teste auch beide PDFs auf der [Projektkarte](https://www.messlabor.cloud/#c-algorithmen).
 
 - **Falsches Beispiel.** Vergleiche `?demo=` mit dem Dateinamen im Manifest ohne `.json`.
 - **Veralteter Inhalt.** Vergleiche die Website mit `web/` des freigegebenen Commits.
@@ -206,11 +206,13 @@ Liegt die Vorlage anderswo, übergib den Pfad mit `SCHREIBEN_MD_PDF`.
 make handbuecher SCHREIBEN_MD_PDF=/pfad/zu/schreiben_md_pdf
 ```
 
-Der Build entnimmt dem Vorlagenstand `46c5580` das Makefile und den Ordner `latex/`. In einem temporären Verzeichnis setzt er die beiden Markdown-Quellen mit den Schriften und Filtern der Vorlage. qpdf prüft die PDF-Struktur, `linkziele.py` die internen Sprungziele. Die fertigen PDFs liegen unter `output/pdf/`. Versioniert werden die Quellen in `docs/`.
+Die Vorlage `46c5580` liefert Schriften und Filter. qpdf prüft die PDF-Struktur, `linkziele.py` die Sprungziele. Die lokalen Ausgaben liegen unter `output/pdf/`.
+
+Für die Veröffentlichung baut `make handbuecher-web` beide PDFs neu. Prüfe die Seitenzahlen und nimm `web/pdf/`, `docs/handbuecher.sha256` und die geänderten Quellen gemeinsam in den Commit auf. Mit `make check-handbuecher` prüfst du den Stand ohne LaTeX.
 
 ### Pflege nach Änderungen
 
-Halte `README.md`, `docs/Anwenderdoku.md`, `docs/Entwicklerdoku.md`, `docs/lernpfad.md` und `docs/trace-schema.md` mit den Demos synchron. Prüfe nach einem Neubau auch Abbildungen, Tabellen und externe Links. Die vier Leitfäden unter `docs/konventionen/` beschreiben die fachlichen und sprachlichen Regeln.
+Halte README, Handbücher, Lernpfad und Trace-Schema mit den Demos synchron. Prüfe Abbildungen, Tabellen und externe Links nach den Leitfäden in `docs/konventionen/`.
 
 ## Quellen
 

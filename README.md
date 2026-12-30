@@ -9,6 +9,15 @@ Wie findet ein autonomer mobiler Roboter (AMR) einen Umweg, wenn ein Gang gesper
 
 ## Das passende Handbuch
 
+| Handbuch | GitHub | Messlabor |
+| --- | --- | --- |
+| Anwenderhandbuch · 6 Seiten | [PDF ansehen](web/pdf/anwenderhandbuch.pdf) | [PDF herunterladen](https://www.messlabor.cloud/c-algorithmen/pdf/anwenderhandbuch.pdf) |
+| Entwicklerhandbuch · 7 Seiten | [PDF ansehen](web/pdf/entwicklerhandbuch.pdf) | [PDF herunterladen](https://www.messlabor.cloud/c-algorithmen/pdf/entwicklerhandbuch.pdf) |
+
+Auch unten im [Player auf GitHub Pages](https://unger-robotics.github.io/c_algorithmen/) kannst du beide PDFs herunterladen.
+
+## Lernpfad und Quellen
+
 | Ich möchte … | Einstieg |
 | --- | --- |
 | den Player bedienen, eigene Dateien laden oder meinen Fortschritt sichern | [Anwenderdokumentation](docs/Anwenderdoku.md) |
@@ -75,7 +84,9 @@ make debug NAME=algorithmen/graphen/dijkstra
 | `make all` | Baut alle C17- und C++17-Programme unter `build/`. |
 | `make test` | Prüft die [Bibliothek](lib/) mit [C-Tests](tests/unit/) sowie Eingaben und Fehlerstatus mit [Python 3](tests/cli/check_cli.py). |
 | `make doku` | Erzeugt die C-Referenz unter `build/doku/html/index.html` und prüft mit Doxygen und Python die Funktionsdokumentation und lokale Markdown-Dateipfade. |
-| `make handbuecher` | Setzt die Anwender- und Entwicklerdokumentation als zwei geprüfte A4-PDFs. |
+| `make handbuecher` | Setzt beide A4-Handbücher für die lokale Vorschau. |
+| `make handbuecher-web` | Setzt die Handbücher neu und aktualisiert beide Downloads und ihre Prüfsummen. |
+| `make check-handbuecher` | Vergleicht Quellen, Bilder, Satzskript und PDFs mit dem geprüften Stand. |
 | `make konventionen` | Prüft zusätzlich Namen mit clang-tidy und Python mit Ruff. |
 | `make check` | Baut und testet das Projekt, prüft die Konventionen und Dateiformate, vergleicht [Terminalausgaben](tests/golden/) und erzeugt und prüft die Traces. |
 | `make memcheck` | Führt Programme und Tests mit AddressSanitizer und UndefinedBehaviorSanitizer aus. Unter Linux kommt LeakSanitizer hinzu. |
@@ -104,7 +115,9 @@ make handbuecher
 
 Bei einer vorhandenen Kopie an anderer Stelle genügt `make handbuecher SCHREIBEN_MD_PDF=/pfad/zu/schreiben_md_pdf`. Der Build liest die festgelegte Revision aus der lokalen Git-Historie. Er verändert die Vorlage nicht.
 
-Nach der Prüfung von PDF-Struktur und internen Sprungzielen liegen `Anwenderdoku.pdf` und `Entwicklerdoku.pdf` unter `output/pdf/`. Die PDFs bleiben lokal. `make doku` und `make check` funktionieren unabhängig von der Satzumgebung.
+Nach der Prüfung von Struktur und Sprungzielen liegen `Anwenderdoku.pdf` und `Entwicklerdoku.pdf` unter `output/pdf/`. Dieser Vorschauordner bleibt lokal.
+
+Für die Veröffentlichung `make handbuecher-web` ausführen und die beiden Ausgaben in [web/pdf](web/pdf/) prüfen. Stimmen Seitenzahlen, Abbildungen und Links, die PDFs mit den geänderten Quellen und [Prüfsummen](docs/handbuecher.sha256) gemeinsam committen. `make check` und die Webtests prüfen den Stand ohne LaTeX. Bei geänderten Seitenzahlen auch diese Tabelle und die Projektkarte aktualisieren.
 
 ## Eigene Übungen entwickeln
 
