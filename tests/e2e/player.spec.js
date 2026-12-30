@@ -79,11 +79,25 @@ test("AMR schaltet zwischen Normalweg, Umweg und unerreichbarem Ziel um", async 
   await expect(page.locator("#status")).toContainText("Kosten 7");
 });
 
-test("CAN-01 und AMR passen auf ein schmales Display", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  for (const demo of ["amr_route_demo", "can01_demo"]) {
-    await page.goto("./?demo=" + demo);
-    await expect(page.locator("#cases button[aria-pressed=true]")).toBeVisible();
-    expect(await page.evaluate(() => globalThis.document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+test("CAN-01 und AMR passen auf schmale Displays", async ({ page }) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const demo of ["amr_route_demo", "can01_demo"]) {
+      await page.goto("./?demo=" + demo);
+      await expect(page.locator("#cases button[aria-pressed=true]")).toBeVisible();
+      expect(await page.evaluate(() => globalThis.document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
   }
+});
+
+test("Beide Websites verweisen auf Projektkarte, Lernpfad und Quellcode", async ({ page }) => {
+  await page.goto("./?demo=can01_demo");
+  const project = page.getByRole("navigation", { name: "Zum Projekt" });
+  const repo = "https://github.com/unger-robotics/c_algorithmen";
+  await expect(project.getByRole("link", { name: "Messlabor" }))
+    .toHaveAttribute("href", "https://www.messlabor.cloud/#c-algorithmen");
+  await expect(project.getByRole("link", { name: "Lernpfad" }))
+    .toHaveAttribute("href", repo + "/blob/main/docs/lernpfad.md");
+  await expect(project.getByRole("link", { name: "Quellcode auf GitHub" })).toHaveAttribute("href", repo);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.messlabor.cloud/c-algorithmen/");
 });

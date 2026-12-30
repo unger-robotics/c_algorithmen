@@ -78,6 +78,9 @@ canvas { width: 100%; height: auto; display: block; border-radius: 8px; backgrou
 .meta { color: var(--muted); margin: 12px 2px; }
 
 footer { color: var(--muted); border-top: 1px solid var(--line); padding: 16px 24px; font-size: 13px; }
+footer nav { display: flex; flex-wrap: wrap; column-gap: 22px; margin-bottom: 4px; }
+footer a { color: var(--accent); font-size: 15px; padding: 11px 0; text-underline-offset: 4px; }
+footer a:is(:hover, :focus-visible) { color: var(--ink); }
 code { background: var(--panel-2); padding: 1px 6px; border-radius: 5px; color: var(--ink); }
 
 [hidden] { display: none !important; }
@@ -117,6 +120,7 @@ code { background: var(--panel-2); padding: 1px 6px; border-radius: 5px; color: 
   .stage { padding: 10px; }
   .signals { grid-template-columns: 1fr 1fr; margin: 14px 0; }
   .signals div { padding: 10px; }
+  #cases button, .controls button { min-height: 44px; }
   #cases button { padding: 7px 10px; }
   .setpoint { justify-items: start; }
   .spacer { display: none; }

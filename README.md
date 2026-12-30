@@ -1,11 +1,11 @@
 # C-Algorithmen für Fahrzeugtechnik und Robotik
 
-**[Web-Player öffnen](https://unger-robotics.github.io/c_algorithmen/)** · [CAN-01](https://unger-robotics.github.io/c_algorithmen/?demo=can01_demo) · [AMR-Routen](https://unger-robotics.github.io/c_algorithmen/?demo=amr_route_demo)
+**[38 Demos im Messlabor](https://www.messlabor.cloud/c-algorithmen/)** · [CAN-01](https://www.messlabor.cloud/c-algorithmen/?demo=can01_demo) · [AMR-Routen](https://www.messlabor.cloud/c-algorithmen/?demo=amr_route_demo) · [GitHub Pages](https://unger-robotics.github.io/c_algorithmen/)
 
 Warum liefert eine gültige Abstandsmessung von **500 mm** nach **50 ms** einen Sollwert von **0 %**?
 Wie findet ein autonomer mobiler Roboter (AMR) einen Umweg, wenn ein Gang gesperrt ist?
 
-Alle **38 Demos** laufen ohne Installation und Anmeldung im Browser. Die C-Programme erzeugen die Abläufe mit simulierten Daten. Die Grenzwerte und Wegkosten sind für die Übungen gewählt.
+Öffne die [Projektkarte im Messlabor](https://www.messlabor.cloud/#c-algorithmen) oder starte direkt mit einer der beiden Übungen. Alle **38 Demos** laufen ohne Installation und Anmeldung im Browser. Die C-Programme erzeugen die Abläufe mit simulierten Daten. Die Grenzwerte und Wegkosten sind für die Übungen gewählt.
 
 ## Das passende Handbuch
 
@@ -89,7 +89,7 @@ npm run lint
 npm run test:e2e
 ```
 
-Der [Web-Workflow](.github/workflows/web.yml) prüft den Player unter dem Projektpfad `/c_algorithmen/`. Nach erfolgreichen Webtests auf `main` veröffentlicht GitHub Pages die versionierten Dateien aus `web/`. Das Kanban-Board und persönliche Lernstände gehören nicht zur Website.
+Der [Web-Workflow](.github/workflows/web.yml) prüft den Player unter `/c_algorithmen/`. Nach erfolgreichen Webtests auf `main` veröffentlicht GitHub Pages die versionierten Dateien aus `web/`. Das Messlabor übernimmt denselben Stand in einem eigenen Schritt unter `/c-algorithmen/`. [So prüfst du beide Adressen](docs/Entwicklerdoku.md#öffentliche-abnahme-nach-der-veröffentlichung). Das Kanban-Board und persönliche Lernstände bleiben lokal.
 
 ## Handbücher als PDF erstellen
 

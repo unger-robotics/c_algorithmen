@@ -6,7 +6,7 @@ tags: [C17, C++17, JSON, Playwright, GitHub Pages]
 
 # C-Algorithmen entwickeln
 
-**KI:** OpenAI Codex (GPT-6) · **Version:** 2026-12-29
+**KI:** OpenAI Codex (GPT-6) · **Version:** 2026-12-30
 
 ## Vom C-Programm zur Darstellung
 
@@ -151,7 +151,7 @@ Die Ausgabe lautet `Minimum 199 mm, Index 3`. Die Datei enthält vier Vergleiche
 
 ### Lokaler Test
 
-Installiere die JavaScript-Abhängigkeiten anhand von `package-lock.json` und den zu Playwright passenden Chromium-Browser. Bei bereits eingerichteter Umgebung genügen die letzten beiden Befehle.
+Bei eingerichtetem Playwright genügen die letzten beiden Befehle.
 
 ```sh
 npm ci
@@ -160,26 +160,29 @@ npm run lint
 npm run test:e2e
 ```
 
-Playwright startet den lokalen Testserver auf Port 38246. Vier Tests prüfen den Player und vier das Board. Für die manuelle Kontrolle dient `make web` auf Port 8000. Der Aufruf stellt nur `web/` auf dem jeweiligen Rechner bereit.
+Playwright startet den Testserver auf Port 38246. Fünf Tests prüfen den Player, vier das lokale Board. Für die manuelle Kontrolle dient `make web` auf Port 8000.
 
-### Was GitHub Pages ausliefert
+### Ein Player an zwei Adressen
 
-Der Workflow `.github/workflows/web.yml` prüft die Traces, entpackt `HEAD:web` nach `build/pages/c_algorithmen/` und testet dort mit `PAGES_PREVIEW=1`. Die Tests verwenden relative Pfade, damit auch die Links unter `/c_algorithmen/` funktionieren.
+Der Workflow `.github/workflows/web.yml` testet die Dateien aus `web/` unter `/c_algorithmen/`. Nur erfolgreiche Webtests auf `main` im Originalprojekt erlauben die Veröffentlichung auf GitHub Pages. Pull Requests bleiben davon ausgenommen.
 
-Bei einem Push auf `main` oder einem manuellen Lauf auf diesem Zweig im Originalprojekt darf der Job `deploy` das geprüfte Paket nach erfolgreichem Lint- und Browsertest veröffentlichen. Pull Requests erhalten keinen Veröffentlichungsjob. Board, Handbücher und persönliche Lernstände liegen außerhalb des Pakets.
+Das Messlabor übernimmt denselben Stand separat unter `/c-algorithmen/`. Relative Pfade laden CSS, Skripte und JSON von der jeweiligen Website. Board, Handbücher und Lernstände bleiben außerhalb des Webpakets.
 
 ### Öffentliche Abnahme nach der Veröffentlichung
 
 ```sh
-PLAYER_URL=https://unger-robotics.github.io/c_algorithmen/ \
-  npm run test:e2e -- tests/e2e/player.spec.js
+for url in https://unger-robotics.github.io/c_algorithmen/ \
+           https://www.messlabor.cloud/c-algorithmen/
+do
+  PLAYER_URL="$url" npm run test:e2e -- tests/e2e/player.spec.js || exit 1
+done
 ```
 
-Die vier Playertests prüfen alle 38 Abläufe, die Direktlinks zu CAN-01 und AMR sowie eine Breite von 390 Pixeln. Dabei wird kein lokaler Server gestartet.
+Die Tests prüfen 38 Abläufe, Direktlinks, Navigation und Breiten von 320 und 390 Pixeln. Öffne anschließend auf der [Projektkarte](https://www.messlabor.cloud/#c-algorithmen) beide Übungen.
 
-- **Falsches Beispiel.** Prüfe, ob die Kennung nach `?demo=` dem Dateinamen im Manifest ohne `.json` entspricht.
-- **Veralteter Inhalt.** Vergleiche den Commit im letzten erfolgreichen Pages-Lauf mit dem erwarteten Stand und prüfe das bereitgestellte Manifest.
-- **Fehlerhafte Veröffentlichung.** Korrigiere den verursachenden Commit oder nimm ihn mit einem Gegencommit zurück. Prüfe danach erneut beide Direktlinks und die vier Playertests.
+- **Falsches Beispiel.** Vergleiche `?demo=` mit dem Dateinamen im Manifest ohne `.json`.
+- **Veralteter Inhalt.** Vergleiche die Website mit `web/` des freigegebenen Commits.
+- **Fehlerhafte Veröffentlichung.** Stelle im Messlabor die gesicherte Fassung wieder her. Korrigiere den fehlerhaften Commit auf GitHub und prüfe beide Seiten erneut.
 
 <!-- Seitenwechsel -->
 

@@ -6,11 +6,11 @@ tags: [Web-Player, CAN-01, AMR, Kanban]
 
 # C-Algorithmen anwenden
 
-**KI:** OpenAI Codex (GPT-6) · **Version:** 2026-12-29
+**KI:** OpenAI Codex (GPT-6) · **Version:** 2026-12-30
 
 ## Der erste Versuch im Browser
 
-Öffne den [Web-Player](https://unger-robotics.github.io/c_algorithmen/) auf dem Computer oder Smartphone. Die 38 Beispiele laufen ohne Anmeldung oder Installation.
+Öffne den [Player im Messlabor](https://www.messlabor.cloud/c-algorithmen/) oder auf [GitHub Pages](https://unger-robotics.github.io/c_algorithmen/). Die 38 Beispiele laufen auf Computer und Smartphone ohne Anmeldung oder Installation. Über **Messlabor** unten im Player kommst du zur [Projektkarte](https://www.messlabor.cloud/#c-algorithmen), über **Lernpfad** zu den Rechenwegen.
 
 1. Wähle oben unter **Algorithmus** den Eintrag **CAN-01 · Motorfreigabe**.
 2. Tippe auf **Z02**. Lies den Abstand, das Datenalter und den Sollwert ab.
@@ -42,7 +42,7 @@ Am Rechner steuern Leertaste und Pfeiltasten die Wiedergabe. Klicke zuvor neben 
 
 ## CAN-01 – Wann wird der Fahrwunsch gesperrt?
 
-Die [CAN-01-Simulation](https://unger-robotics.github.io/c_algorithmen/?demo=can01_demo) verwendet vorbereitete Messwerte. **Fahrwunsch** ist der angeforderte Prozentwert. **Sollwert** ist der Befehl, den die Logik nach der Prüfung ausgibt.
+Die [CAN-01-Simulation](https://www.messlabor.cloud/c-algorithmen/?demo=can01_demo) verwendet vorbereitete Messwerte. **Fahrwunsch** ist der angeforderte Prozentwert. **Sollwert** ist der Befehl, den die Logik nach der Prüfung ausgibt.
 
 ![Im Fall T06 ist der Inhalt gültig. Der Messwert ist mit 50 ms bereits zu alt.](bilder/player-can01.png)
 
@@ -62,7 +62,7 @@ Lies in der linken Spalte das erste Beispiel, sage den zweiten Sollwert voraus u
 
 ## AMR – Welcher Gang bleibt offen?
 
-Ein autonomer mobiler Roboter (AMR) soll von **A** nach **F** fahren. Öffne das [Wegnetz](https://unger-robotics.github.io/c_algorithmen/?demo=amr_route_demo) und wähle **Alle Gänge frei**. Die Zahlen an den Linien geben die Kosten der einzelnen Gänge an. Die blauen Zahlen bei den Knoten zeigen die bisher ermittelten Kosten ab A.
+Ein autonomer mobiler Roboter (AMR) soll von **A** nach **F** fahren. Öffne das [Wegnetz](https://www.messlabor.cloud/c-algorithmen/?demo=amr_route_demo) und wähle **Alle Gänge frei**. Die Zahlen an den Linien geben die Kosten der einzelnen Gänge an. Die blauen Zahlen bei den Knoten zeigen die bisher ermittelten Kosten ab A.
 
 ![Die grüne Route von A über C und D nach F hat die Kosten 4 + 1 + 2 = 7.](bilder/player-amr.png)
 

@@ -1,13 +1,13 @@
 # Lernpfad für Fahrzeugtechnik und Robotik
 
-Starte direkt im [Web-Player](https://unger-robotics.github.io/c_algorithmen/). Sage für jede Übung zuerst das Ergebnis voraus. Die [Anwenderdokumentation](Anwenderdoku.md) zeigt die Bedienelemente und erklärt, wie du deinen Lernstand sicherst.
+Starte im [Messlabor](https://www.messlabor.cloud/c-algorithmen/) oder auf [GitHub Pages](https://unger-robotics.github.io/c_algorithmen/). Sage für jede Übung zuerst das Ergebnis voraus. Die [Anwenderdokumentation](Anwenderdoku.md) zeigt die Bedienelemente und erklärt, wie du deinen Lernstand sicherst.
 Wenn du mit einer lokalen Kopie arbeitest, halte deine Vermutung auf der ersten Karte im [Kanban-Board](../kanban_board.html) fest.
 Prüfe sie mit `make lernen` im Projektordner. Nach Änderungen am C-Code erzeugt `make traces` die Abläufe neu. Starte `make web` und öffne den [lokalen Player](http://127.0.0.1:8000/).
 Öffne anschließend die übrigen drei Karten für Schnittstelle, Berechnung und Tests.
 
 ## 1 CAN-01
 
-**Wann sperrt die Simulation den Fahrwunsch?** Im [Player für CAN-01](https://unger-robotics.github.io/c_algorithmen/?demo=can01_demo) kannst du direkt zwischen den folgenden Fällen wechseln.
+**Wann sperrt die Simulation den Fahrwunsch?** Im [Player für CAN-01](https://www.messlabor.cloud/c-algorithmen/?demo=can01_demo) kannst du direkt zwischen den folgenden Fällen wechseln.
 Lies zuerst nur die beiden mittleren Spalten und sage den Sollwert voraus.
 
 | Vergleich | Was bleibt gleich? | Was ändert sich? | Sollwert |
@@ -34,7 +34,7 @@ Diese Simulation liest keinen CAN-Bus und steuert keinen Motor. Aus dem Sollwert
 
 ## 2 AMR-Routen
 
-**Welcher Weg von A nach F hat die geringsten Kosten?** Öffne den [AMR-Player](https://unger-robotics.github.io/c_algorithmen/?demo=amr_route_demo).
+**Welcher Weg von A nach F hat die geringsten Kosten?** Öffne den [AMR-Player](https://www.messlabor.cloud/c-algorithmen/?demo=amr_route_demo).
 Wähle die drei Varianten nacheinander. Die Zahlen an den Kanten des [Wegnetzes](../src/algorithmen/graphen/beispielgraph.h) sind Kosten ohne physikalische Einheit.
 Die blauen Werte `d` zeigen die bisher ermittelten Kosten ab A. Die Zeichnung ist nicht maßstäblich.
 
