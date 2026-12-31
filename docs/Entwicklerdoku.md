@@ -6,7 +6,9 @@ tags: [C17, C++17, JSON, Playwright, GitHub Pages]
 
 # C-Algorithmen entwickeln
 
-**KI:** OpenAI Codex (GPT-6) · **Version:** 2026-12-30
+**KI:** OpenAI Codex (GPT-6) · **Version:** 2026-12-31
+
+Jan Unger · Text, Abbildungen und Traces [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Code MIT
 
 ## Vom C-Programm zur Darstellung
 
@@ -206,7 +208,7 @@ Liegt die Vorlage anderswo, übergib den Pfad mit `SCHREIBEN_MD_PDF`.
 make handbuecher SCHREIBEN_MD_PDF=/pfad/zu/schreiben_md_pdf
 ```
 
-Die Vorlage `46c5580` liefert Schriften und Filter. qpdf prüft die PDF-Struktur, `linkziele.py` die Sprungziele. Die lokalen Ausgaben liegen unter `output/pdf/`.
+Die Vorlage `873aaa2` liefert Schriften und Filter. qpdf prüft die PDF-Struktur, `linkziele.py` die Sprungziele. Die lokalen Ausgaben liegen unter `output/pdf/`.
 
 Für die Veröffentlichung baut `make handbuecher-web` beide PDFs neu. Prüfe die Seitenzahlen und nimm `web/pdf/`, `docs/handbuecher.sha256` und die geänderten Quellen gemeinsam in den Commit auf. Mit `make check-handbuecher` prüfst du den Stand ohne LaTeX.
 
@@ -218,4 +220,4 @@ Halte README, Handbücher, Lernpfad und Trace-Schema mit den Demos synchron. Pr�
 
 Unger, J. (2026a). *C-Algorithmen für Fahrzeugtechnik und Robotik*. [Programmstand 16d91f2](https://github.com/unger-robotics/c_algorithmen/commit/16d91f2). Quellcode, Tests und Workflows. 29. Dezember 2026.
 
-Unger, J. (2026b). *Notizen als PDF im AMR-Stil*. [Vorlagenstand 46c5580](https://github.com/unger-robotics/schreiben_md_pdf/commit/46c5580). Makefile, Satzregeln und Werkzeuge. Abgerufen am 29. Dezember 2026.
+Unger, J. (2026b). *Notizen als PDF im AMR-Stil*. [Vorlagenstand 873aaa2](https://github.com/unger-robotics/schreiben_md_pdf/commit/873aaa2). Makefile, Satzregeln und Werkzeuge. Abgerufen am 31. Dezember 2026.

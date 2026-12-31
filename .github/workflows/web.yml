@@ -39,6 +39,9 @@ jobs:
           mkdir -p build/pages/c_algorithmen
           git archive --format=tar HEAD:web | tar -xf - -C build/pages/c_algorithmen
           test -s build/pages/c_algorithmen/index.html
+          for name in MIT CC-BY-4.0; do
+            cmp "LICENSES/$name.txt" "build/pages/c_algorithmen/lizenzen/$name.txt"
+          done
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: 24

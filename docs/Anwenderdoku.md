@@ -6,7 +6,9 @@ tags: [Web-Player, CAN-01, AMR, Kanban]
 
 # C-Algorithmen anwenden
 
-**KI:** OpenAI Codex (GPT-6) · **Version:** 2026-12-30
+**KI:** OpenAI Codex (GPT-6) · **Version:** 2026-12-31
+
+Jan Unger · Text, Abbildungen und Traces [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Code MIT
 
 ## Der erste Versuch im Browser
 

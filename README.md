@@ -104,7 +104,7 @@ Der [Web-Workflow](.github/workflows/web.yml) prüft den Player unter `/c_algori
 
 ## Handbücher als PDF erstellen
 
-Die Quellen stehen in [docs](docs/). Für die PDF-Ausgabe verwendet [tools/handbuecher.sh](tools/handbuecher.sh) das Makefile, die Schriften und den AMR-Stil aus [schreiben_md_pdf, Stand 46c5580](https://github.com/unger-robotics/schreiben_md_pdf/commit/46c5580). Benötigt werden Git, GNU Make, Python 3, Pandoc ab 3.10, XeLaTeX mit den Paketen der Vorlage und qpdf.
+Die Quellen stehen in [docs](docs/). Für die PDF-Ausgabe verwendet [tools/handbuecher.sh](tools/handbuecher.sh) das Makefile, die Schriften und den AMR-Stil aus [schreiben_md_pdf, Stand 873aaa2](https://github.com/unger-robotics/schreiben_md_pdf/commit/873aaa2). Benötigt werden Git, GNU Make, Python 3, Pandoc ab 3.10, XeLaTeX mit den Paketen der Vorlage und qpdf.
 
 Falls die Vorlage noch fehlt, klone sie einmal neben dieses Projekt. Führe die Befehle im Stammordner von `c_algorithmen` aus.
 
@@ -129,3 +129,9 @@ Das [Beispiel zur Minimumsuche](docs/Entwicklerdoku.md#einen-eigenen-trace-erzeu
 2. [Namenskonventionen](docs/konventionen/namenskonventionen_fahrzeugtechnik_robotik.md)
 3. [Kommentarregeln und Schnittstellen](docs/konventionen/kommentar_konventionen_fahrzeugtechnik_robotik.md)
 4. [Python, C und C++ lokal testen und mit Git sichern](docs/konventionen/Python-C-Cpp-lokal-testen-mit-Git.md)
+
+## Nutzungsrechte
+
+Eigene Programme und der Player stehen unter MIT. Lehrmaterial, Screenshots, Schalterzeichnung und Traces sind unter CC BY 4.0 nutzbar.
+
+[Lizenz](LICENSE) · [Nutzungsrechte](docs/nutzungsrechte.md) · [Drittlizenzen und KI-Mitwirkung](DRITTLIZENZEN.md)
