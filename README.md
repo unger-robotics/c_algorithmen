@@ -11,8 +11,8 @@ Wie findet ein autonomer mobiler Roboter (AMR) einen Umweg, wenn ein Gang gesper
 
 | Handbuch | GitHub | Messlabor |
 | --- | --- | --- |
-| Anwenderhandbuch · 6 Seiten | [PDF ansehen](web/pdf/anwenderhandbuch.pdf) | [PDF herunterladen](https://www.messlabor.cloud/c-algorithmen/pdf/anwenderhandbuch.pdf) |
-| Entwicklerhandbuch · 7 Seiten | [PDF ansehen](web/pdf/entwicklerhandbuch.pdf) | [PDF herunterladen](https://www.messlabor.cloud/c-algorithmen/pdf/entwicklerhandbuch.pdf) |
+| Anwenderhandbuch · 7 Seiten | [PDF ansehen](web/pdf/anwenderhandbuch.pdf) | [PDF herunterladen](https://www.messlabor.cloud/c-algorithmen/pdf/anwenderhandbuch.pdf) |
+| Entwicklerhandbuch · 8 Seiten | [PDF ansehen](web/pdf/entwicklerhandbuch.pdf) | [PDF herunterladen](https://www.messlabor.cloud/c-algorithmen/pdf/entwicklerhandbuch.pdf) |
 
 Auch unten im [Player auf GitHub Pages](https://unger-robotics.github.io/c_algorithmen/) kannst du beide PDFs herunterladen.
 
@@ -104,7 +104,7 @@ Der [Web-Workflow](.github/workflows/web.yml) prüft den Player unter `/c_algori
 
 ## Handbücher als PDF erstellen
 
-Die Quellen stehen in [docs](docs/). Für die PDF-Ausgabe verwendet [tools/handbuecher.sh](tools/handbuecher.sh) das Makefile, die Schriften und den AMR-Stil aus [schreiben_md_pdf, Stand 25ebe04](https://github.com/unger-robotics/schreiben_md_pdf/commit/25ebe04). Benötigt werden Git, GNU Make, Python 3, Pandoc ab 3.10, XeLaTeX mit den Paketen der Vorlage und qpdf.
+Die Quellen stehen in [docs](docs/). Für die PDF-Ausgabe verwendet [tools/handbuecher.sh](tools/handbuecher.sh) das Makefile, die Schriften und den AMR-Stil aus [schreiben_md_pdf, Stand 76b3b0f](https://github.com/unger-robotics/schreiben_md_pdf/commit/76b3b0f). Benötigt werden Git, GNU Make, Python 3, Pandoc 3.15, LuaLaTeX aus TeX Live 2026 und qpdf.
 
 Falls die Vorlage noch fehlt, klone sie einmal neben dieses Projekt. Führe die Befehle im Stammordner von `c_algorithmen` aus.
 

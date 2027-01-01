@@ -6,7 +6,7 @@ tags: [C17, C++17, JSON, Playwright, GitHub Pages]
 
 # C-Algorithmen entwickeln
 
-**KI:** OpenAI Codex (GPT-6) · **Version:** 2026-12-31
+**KI:** Claude Opus 5.6 · **Version:** 2027-01-01
 
 Jan Unger · Text, Abbildungen und Traces [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Code MIT
 
@@ -42,7 +42,7 @@ Auf dem lokalen Prüfrechner waren am 29. Dezember 2026 folgende Versionen insta
 | Übersetzen und Linken | GNU Make 3.81, Apple Clang 21.0.0, zusätzlich GCC 16.2.0, C17 und C++17 |
 | Automatische Prüfungen | Python 3.9.6, Ruff 0.17.8, clang-tidy 23.1.8, Doxygen 1.18.0 |
 | Browserprüfungen | Node.js 24.24.0, npm 11.21.3, ESLint 9.39.4, Playwright 1.61.0 |
-| Handbücher | Pandoc 3.15, XeLaTeX aus TeX Live 2026, qpdf 12.4.4 |
+| Handbücher | Pandoc 3.15, LuaLaTeX aus TeX Live 2026, qpdf 12.4.4 |
 
 ### Was das Makefile findet
 
@@ -194,7 +194,7 @@ Die Tests prüfen 38 Abläufe, Direktlinks und schmale Displays. Sie vergleichen
 
 `make doku` erzeugt die Referenz der öffentlichen C-Funktionen unter `build/doku/html/index.html`. Doxygen verarbeitet die Header aus `lib/`. `tools/check-docs.py` vergleicht den XML-Index mit den Deklarationen und kontrolliert relative Dateipfade in Markdown.
 
-Für `make handbuecher` benötigt der Rechner zusätzlich Pandoc ab 3.10, XeLaTeX mit den Paketen der Vorlage, qpdf und eine lokale Git-Kopie von `schreiben_md_pdf` (Unger 2026b). Falls die Vorlage noch fehlt, klone sie einmal neben den Projektordner.
+Für `make handbuecher` benötigt der Rechner zusätzlich Pandoc 3.15, LuaLaTeX aus TeX Live 2026, qpdf und eine lokale Git-Kopie von `schreiben_md_pdf` (Unger 2026b). Falls die Vorlage noch fehlt, klone sie einmal neben den Projektordner.
 
 ```sh
 git clone https://github.com/unger-robotics/schreiben_md_pdf.git \
@@ -208,7 +208,7 @@ Liegt die Vorlage anderswo, übergib den Pfad mit `SCHREIBEN_MD_PDF`.
 make handbuecher SCHREIBEN_MD_PDF=/pfad/zu/schreiben_md_pdf
 ```
 
-Die Vorlage `25ebe04` liefert Schriften und Filter. qpdf prüft die PDF-Struktur, `linkziele.py` die Sprungziele. Die lokalen Ausgaben liegen unter `output/pdf/`.
+Die Vorlage `76b3b0f` liefert Schriften und Filter. qpdf prüft die PDF-Struktur, `linkziele.py` die Sprungziele. Die lokalen Ausgaben liegen unter `output/pdf/`.
 
 Für die Veröffentlichung baut `make handbuecher-web` beide PDFs neu. Prüfe die Seitenzahlen und nimm `web/pdf/`, `docs/handbuecher.sha256` und die geänderten Quellen gemeinsam in den Commit auf. Mit `make check-handbuecher` prüfst du den Stand ohne LaTeX.
 
@@ -220,4 +220,4 @@ Halte README, Handbücher, Lernpfad und Trace-Schema mit den Demos synchron. Pr�
 
 Unger, J. (2026a). *C-Algorithmen für Fahrzeugtechnik und Robotik*. [Programmstand 16d91f2](https://github.com/unger-robotics/c_algorithmen/commit/16d91f2). Quellcode, Tests und Workflows. 29. Dezember 2026.
 
-Unger, J. (2026b). *Notizen als PDF im AMR-Stil*. [Vorlagenstand 25ebe04](https://github.com/unger-robotics/schreiben_md_pdf/commit/25ebe04). Makefile, Satzregeln und Werkzeuge. Abgerufen am 31. Dezember 2026.
+Unger, J. (2026b). *Notizen als PDF im AMR-Stil*. [Vorlagenstand 76b3b0f](https://github.com/unger-robotics/schreiben_md_pdf/commit/76b3b0f). Makefile, Satzregeln und Werkzeuge. Abgerufen am 1. Januar 2027.
