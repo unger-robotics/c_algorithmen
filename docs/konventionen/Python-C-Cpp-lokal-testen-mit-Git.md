@@ -1,6 +1,6 @@
 # Python, C und C++ lokal testen und mit Git sichern
 
-Ausgabe 3 · 29. Dezember 2026 · [Lernplan und Testtabelle CAN-01](Fahrzeugtechnik-Robotik-Software-und-Standards.md)
+Ausgabe 4 · 1. Januar 2027 · [Lernplan und Testtabelle CAN-01](Fahrzeugtechnik-Robotik-Software-und-Standards.md)
 
 **Leitfrage · Welche Änderung ist durch welchen Test abgedeckt?**
 
@@ -18,7 +18,7 @@ make --version
 python3 --version
 ```
 
-Der Build nutzt C17 und C++17. Python 3 führt die Terminaltests und die JSON-Prüfung mit der Standardbibliothek aus. Für den Konventionscheck kommen clang-tidy, Doxygen und Ruff hinzu. Für die Browserprüfung sind Node.js, npm und Chromium für Playwright erforderlich.
+Das Makefile setzt `-std=c17` und `-std=c++17` ausdrücklich, denn GCC übersetzt C seit Version 15 ohne diese Angabe als C23 (Free Software Foundation 2026, Abschn. C23). Python 3 führt die Terminaltests und die JSON-Prüfung mit der Standardbibliothek aus. Für den Konventionscheck kommen clang-tidy, Doxygen und Ruff hinzu. Für die Browserprüfung sind Node.js, npm und Chromium für Playwright erforderlich.
 
 ## 2. Unabhängiger Vergleich für CAN-01
 
@@ -119,7 +119,7 @@ git diff --cached --check
 git diff --cached
 ```
 
-Erst nach Prüfung aller vorgemerkten Dateien lokal committen. Ein Commit überträgt keine Dateien an GitHub.
+Was nach `git add` noch geändert wird, fehlt in dieser Anzeige und im Commit (Chacon & Straub 2014, Abschn. 2.2). Erst nach Prüfung aller vorgemerkten Dateien lokal committen. Ein Commit überträgt keine Dateien an GitHub.
 
 ```sh
 git commit -m "test: Umweg bei gesperrtem Gang prüfen"
@@ -128,9 +128,19 @@ git show --stat -1
 
 ## 5. Fehler eingrenzen
 
-- Bei fehlendem Make-Ziel Arbeitsordner und Schreibweise mit dem Makefile vergleichen.
+- Bei fehlendem Make-Ziel Arbeitsordner und Schreibweise mit dem Makefile vergleichen. Ohne Zielangabe führt Make das erste Ziel der Datei aus (Free Software Foundation o. J., Abschn. 9.2).
 - Wenn clang-tidy außerhalb des Suchpfads liegt, kann `make konventionen TIDY=/pfad/zu/clang-tidy` den Pfad setzen. Auf dem Mac prüft das Makefile zusätzlich die üblichen Homebrew-Pfade.
 - Bei einer Abweichung zuerst Test-ID, Einheit und Grenzoperator kontrollieren. Die T06-Grenze von 50 ms gehört zur Simulation.
 - Wenn Doxygen keine Funktion anzeigt, zuerst `@file`, dann `@brief`, Parameter und Rückgabedokumentation am öffentlichen Header prüfen.
 
-[Schreibweisen](namenskonventionen_fahrzeugtechnik_robotik.md) · [Kommentare](kommentar_konventionen_fahrzeugtechnik_robotik.md) · [Git-Handbuch](https://git-scm.com/book/de/v2/Git-Grundlagen-%C3%84nderungen-nachverfolgen-und-im-Repository-speichern) · [GNU Make](https://www.gnu.org/software/make/manual/html_node/Goals.html)
+Für eigene Module gelten die [Namenskonventionen](namenskonventionen_fahrzeugtechnik_robotik.md) und die [Kommentarregeln](kommentar_konventionen_fahrzeugtechnik_robotik.md).
+
+# Quellen
+
+Alle Webseiten abgerufen am 01.01.2027.
+
+Chacon, S.; Straub, B. (2014): *Pro Git.* 2. Aufl. New York: Apress. Gelesen ist Abschnitt 2.2, Änderungen nachverfolgen und im Repository speichern, in der deutschen Übersetzung. Online unter [git-scm.com](https://git-scm.com/book/de/v2/Git-Grundlagen-%C3%84nderungen-nachverfolgen-und-im-Repository-speichern).
+
+Free Software Foundation (2026): *C Standards Support in GCC.* GNU Project, Stand 21.07.2026. Online unter [gcc.gnu.org](https://gcc.gnu.org/projects/c-status.html).
+
+Free Software Foundation (o. J.): *GNU make.* Handbuch, gelesen ist Abschnitt 9.2, Arguments to Specify the Goals. Online unter [gnu.org](https://www.gnu.org/software/make/manual/html_node/Goals.html).

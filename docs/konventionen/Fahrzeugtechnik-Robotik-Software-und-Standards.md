@@ -1,6 +1,6 @@
 # Fahrzeugtechnik und Robotik – Software, Standards und Lernprioritäten
 
-Ausgabe 3 · 29. Dezember 2026 · Lernplan für die C-Algorithmen
+Ausgabe 4 · 1. Januar 2027 · Lernplan für die C-Algorithmen
 
 **Leitfrage · Wie lässt sich eine Fahrzeug- oder Roboterfunktion vom Modell bis zum geprüften Mikrocontroller entwickeln?**
 
@@ -27,20 +27,22 @@ Eine Übung besteht aus einer Anforderung, einem reproduzierbaren Eingabefall, e
 
 | Dokument | Was regelt es? | Praktische Anwendung | Priorität |
 |---|---|---|---|
-| ISO/IEC 9899:2018 · C17 | Syntax und Verhalten der Sprache C | Datentypen, Zeiger und Ganzzahlarithmetik verstehen | P1 |
+| ISO/IEC 9899:2018 · C17 (Free Software Foundation o. J.) | Syntax und Verhalten der Sprache C | Datentypen, Zeiger und Ganzzahlarithmetik verstehen | P1 |
 | MISRA C:2025 | Regeln und Empfehlungen zur Verwendung von C in kritischen Systemen | Typumwandlungen, Speicherzugriffe und Kontrollfluss prüfen | P2 |
 | ISO 26262:2018, besonders Teil 6 | Funktionale Sicherheit bei der Entwicklung von Fahrzeugsoftware | Anforderungen mit Entwurf, Implementierung und Tests verknüpfen | P2 |
-| ISO/IEC 9899:2024 · C23 | Neuere Ausgabe des C-Sprachstandards | Neue Funktionen getrennt auf Compilerunterstützung prüfen | P3 |
+| ISO/IEC 9899:2024 · C23 (Free Software Foundation o. J.) | Neuere Ausgabe des C-Sprachstandards | Neue Funktionen getrennt auf Compilerunterstützung prüfen | P3 |
 
-MISRA C:2025 deckt laut Herausgeber C11, C18 und frühere C-Versionen ab. Deshalb ist C17 für die MISRA-Übungen die geeignete Grundlage. Die Einhaltung von Codierregeln allein belegt keine funktionale Sicherheit.
+MISRA C:2025 deckt laut Herausgeber C11, C18 und frühere C-Versionen ab (MISRA o. J.). Deshalb ist C17 für die MISRA-Übungen die geeignete Grundlage. Die Einhaltung von Codierregeln allein belegt keine funktionale Sicherheit.
 
 ## 3. Was behandelt ISO 26262 Teil 6?
 
 **ISO 26262-6:2018 – Produktentwicklung auf Softwareebene** beschreibt, wie sicherheitsbezogene Anforderungen an Fahrzeugsoftware spezifiziert, umgesetzt und überprüft werden. Funktionale Sicherheit betrifft hier Risiken, die durch Fehlverhalten elektrischer oder elektronischer Fahrzeugsysteme entstehen können.
 
-Die Normenreihe richtet sich an sicherheitsbezogene Systeme in Serienstraßenfahrzeugen. Am privaten Prüfstand dient der Ablauf als Lernmethode. Für den Roboter oder den Prüfstand ergibt sich daraus keine automatische Einstufung nach ISO 26262.
+Gelesen sind nur Inhaltsverzeichnis und Katalogeintrag der Norm. Die Normenreihe richtet sich an sicherheitsbezogene Systeme in Serienstraßenfahrzeugen (ISO 26262-6:2018, Katalogeintrag). Am privaten Prüfstand dient der Ablauf als Lernmethode. Für den Roboter oder den Prüfstand ergibt sich daraus keine automatische Einstufung nach ISO 26262.
 
 ### Vom Sicherheitsziel zum Test
+
+Die linke Spalte folgt den Abschnitten 5 bis 11 der Norm (ISO 26262-6:2018, Inhaltsverzeichnis), die Übertragung ist [KI-Ergänzung]:
 
 | Arbeitsschritt nach Teil 6 | Übertragung auf den CAN-Lernprüfstand | Ergebnis für das Laborheft |
 |---|---|---|
@@ -58,7 +60,7 @@ Die Normenreihe richtet sich an sicherheitsbezogene Systeme in Serienstraßenfah
 
 Die folgenden Werte sind frei gewählte Übungswerte für eine Simulation. Sie sind keine Vorgaben der ISO 26262 und keine Freigabe für einen realen Antrieb.
 
-**Anforderung CAN-01.** Bei fehlender Nachricht, ungültigem Messwert, einem Abstand von höchstens 200 mm oder einem Datenalter ab 50 ms muss die Freigabelogik bei ihrer nächsten Ausführung den Sollwert auf 0 % setzen. Das gilt auch beim Start vor der ersten gültigen Nachricht. Für die Übung liegt ein Fahrwunsch von 50 % an. Alle übrigen Freigaben gelten als erfüllt.
+**Anforderung CAN-01.** Bei fehlender Nachricht, ungültigem Messwert, einem Abstand von höchstens 200 mm, einem negativen Datenalter oder einem Datenalter ab 50 ms muss die Freigabelogik bei ihrer nächsten Ausführung den Sollwert auf 0 % setzen. Das gilt auch beim Start vor der ersten gültigen Nachricht. Für die Übung liegt ein Fahrwunsch von 50 % an. Alle übrigen Freigaben gelten als erfüllt.
 
 | Test | Abstand | Datenalter | Messwert gültig | Erwarteter Sollwert |
 |---|---:|---:|---|---:|
@@ -128,10 +130,16 @@ BFS bestimmt die kleinste Kantenzahl. Dijkstra berücksichtigt unterschiedliche 
 
 Je Lauf Git-Stand mit lokalen Änderungen, Betriebssystem, Compiler mit Sprachmodus, Test-ID, Eingaben, Sollwert, Istwert und Ergebnis festhalten. Rechnerlauf, Messungen am Prüfstand und Fahrversuch getrennt protokollieren.
 
-## 6. Quellen und weiterführende Dokumentation
-
-- [ISO 26262-6:2018 – Geltungsbereich und Aufgaben der Softwareentwicklung](https://www.iso.org/standard/68388.html)
-- [MISRA – unterstützte C-Sprachversionen](https://misra.org.uk/misra-c/)
-- [ISO/IEC 9899:2024 – C23](https://www.iso.org/standard/82075.html) und [GCC – Sprachstandards und Compileroptionen](https://gcc.gnu.org/onlinedocs/gcc/Standards.html)
+## 6. Reichweite
 
 Die Einordnung dient der Lehre. Das Projekt führt keine Normprüfung und keine Hardwarefreigabe durch.
+
+# Quellen
+
+Alle Webseiten abgerufen am 01.01.2027.
+
+Free Software Foundation (o. J.): *Language Standards Supported by GCC.* Using the GNU Compiler Collection, Abschn. 2. Online unter [gcc.gnu.org](https://gcc.gnu.org/onlinedocs/gcc/Standards.html).
+
+ISO 26262-6:2018: *Road vehicles – Functional safety – Part 6: Product development at the software level.* Gelesen sind nur das Inhaltsverzeichnis, online unter [din.de](https://www.din.de/de/mitwirken/normenausschuesse/naautomobil/veroeffentlichungen/wdc-beuth:din21:300423967/toc-3032791/download), und der Katalogeintrag, online unter [boutique.afnor.org](https://www.boutique.afnor.org/standard/iso-26262-62018/road-vehicles-functional-safety-part-6-product-development-at-the-software-level/article/870323/xs128657).
+
+MISRA (o. J.): *MISRA C.* Online unter [misra.org.uk](https://misra.org.uk/misra-c/).
