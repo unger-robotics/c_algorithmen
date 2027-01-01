@@ -4,7 +4,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 vorlage=${1:-}
-stand=873aaa2d6000d4b1d861f39f5cae5c5b7573294b
+stand=25ebe04c79ad7434ccfcea9898769dd136255edf
 if [ -z "$vorlage" ] || ! git -C "$vorlage" cat-file -e "$stand:latex/Makefile" 2>/dev/null; then
   echo "Vorlage unger-robotics/schreiben_md_pdf mit Stand $stand erforderlich." >&2
   echo "Aufruf: make handbuecher SCHREIBEN_MD_PDF=/pfad/zu/schreiben_md_pdf" >&2

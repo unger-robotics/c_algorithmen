@@ -12,7 +12,7 @@ Jan Unger bestätigte am 31.12.2026 die eigene Urheberschaft aller fünf Dateien
 
 [91 Lockfile-Einträge](LICENSES/npm.tsv) betreffen die Entwicklung. ESLint, Playwright und zugehörige Pakete werden zur Prüfung eingesetzt. Die [Pages-Konfiguration](.github/workflows/web.yml) prüft Lizenzkopien und publiziert das Webverzeichnis ohne `node_modules`. Auch der lokale Messlabor-Export enthält beide Texte.
 
-Der [Handbuchbau](tools/handbuecher.sh) nutzt die [Satzvorlage](https://github.com/unger-robotics/schreiben_md_pdf/tree/873aaa2) mit ihren separaten Schrift- und Kennzeichenregeln. [Anwenderhandbuch](web/pdf/anwenderhandbuch.pdf) und [Entwicklerhandbuch](web/pdf/entwicklerhandbuch.pdf) enthalten eine Rechtezeile.
+Der [Handbuchbau](tools/handbuecher.sh) nutzt die [Satzvorlage](https://github.com/unger-robotics/schreiben_md_pdf/tree/25ebe04) mit ihren separaten Schrift- und Kennzeichenregeln. [Anwenderhandbuch](web/pdf/anwenderhandbuch.pdf) und [Entwicklerhandbuch](web/pdf/entwicklerhandbuch.pdf) enthalten eine Rechtezeile.
 
 ## KI-Mitwirkung
 

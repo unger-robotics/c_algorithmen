@@ -104,7 +104,7 @@ Der [Web-Workflow](.github/workflows/web.yml) prüft den Player unter `/c_algori
 
 ## Handbücher als PDF erstellen
 
-Die Quellen stehen in [docs](docs/). Für die PDF-Ausgabe verwendet [tools/handbuecher.sh](tools/handbuecher.sh) das Makefile, die Schriften und den AMR-Stil aus [schreiben_md_pdf, Stand 873aaa2](https://github.com/unger-robotics/schreiben_md_pdf/commit/873aaa2). Benötigt werden Git, GNU Make, Python 3, Pandoc ab 3.10, XeLaTeX mit den Paketen der Vorlage und qpdf.
+Die Quellen stehen in [docs](docs/). Für die PDF-Ausgabe verwendet [tools/handbuecher.sh](tools/handbuecher.sh) das Makefile, die Schriften und den AMR-Stil aus [schreiben_md_pdf, Stand 25ebe04](https://github.com/unger-robotics/schreiben_md_pdf/commit/25ebe04). Benötigt werden Git, GNU Make, Python 3, Pandoc ab 3.10, XeLaTeX mit den Paketen der Vorlage und qpdf.
 
 Falls die Vorlage noch fehlt, klone sie einmal neben dieses Projekt. Führe die Befehle im Stammordner von `c_algorithmen` aus.
 
