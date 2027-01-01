@@ -1,6 +1,10 @@
 # ju -- 2026 -- Makefile (GNU Make ab 3.81)
 CC       := cc
 CXX      := c++
+# Archive aus dem ar der GNU Binutils (Homebrew) lehnt der Linker auf dem Mac ab.
+ifeq ($(shell uname -s),Darwin)
+AR       := /usr/bin/ar
+endif
 WARN     := -Wall -Wextra -Wno-missing-field-initializers
 CFLAGS   := $(WARN) -std=c17 -O0 -g -Ilib
 CXXFLAGS := $(WARN) -std=c++17 -O0 -g -Ilib
